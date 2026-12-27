@@ -1,0 +1,137 @@
+# SFRT 2.6 — 10M pilot config (frozen values from sfrt2.5.md 5.1.1/5.3/5.5 + 2.6 amendment + G1 calibration)
+# 状态: 2.6 baseline; G1 校准值已回填；G2 未启动（用户 2026-12-25 决定：暂缓，先做 B-4/B-5 前置）。
+# 审计：G1_AUDIT_REPORT.md（G2 暂缓）；本文件是配置的“单一冻结来源”，run_g1/run_g2 必须读取并断言。
+version: "2.6"
+basis: "sfrt2.5.md + sfrt2.6.md (H7 primary; H2-H6 replication); DECISIONS D-019/D-020"
+research_question: >-
+  Does weight decay during extended pretraining matter? Primary confirmatory test H7:
+  at T_ext, E (ext_wd=0) vs A-0.1 (ext_wd=0.1), paired by seed, one-sided, outcome E1.
+
+model:
+  seq_len: 512
+  n_layers: 6
+  n_heads: 8
+  d_model: 320
+  d_ff: 853
+  vocab_size: 8192
+  tie_word_embeddings: true
+  norm: rmsnorm
+  rmsnorm_eps: 1.0e-5
+  positional: rope
+  rope_theta: 10000.0
+  dropout: 0.0
+  init: "normal(std=0.02) for Linear/Embedding; RMSNorm weight=1"
+  n_params: 9996480            # includes final RMSNorm (320); 2.5 列表的 9,996,160 少了 final norm
+  n_params_doc_note: "pilot_10m n_params = 9,996,480 (train_log nparams); 20 tok/param nominal unchanged"
+
+optimizer:
+  name: adamw
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  grad_clip: 1.0
+  wd_param_rule: "ndim>=2 (incl. embeddings); exclude 1D bias/norm"
+  param_groups: 2            # group0 = decay (args.wd), group1 = no decay (0.0)
+
+precision: fp16_amp_gradscaler
+
+data:
+  batch_tokens: 32768
+  micro_seqs: 64
+  accum: 1
+  tokens_norm: 200000000        # nominal; actual 6104*32768 = 200,015,872
+  tokens_ext: 800000000        # actual 24414 full + 2048 tail batch
+  steps_norm: 6104
+  steps_ext: 24415
+  val_every_steps: 50
+  val_eval_tokens: 50000
+  eval_sets:
+    val: data/tok/val.bin
+    ood: data/tok/ood_code.bin          # E1 primary outcome set (331,486 tokens)
+    new_task_eval: data/tok/new_task_eval.bin  # E2 eval (308,343 tokens; eval first 80k per point)
+  ood_eval_tokens: 331486
+  new_task_eval_tokens: 80000
+  sft_train_tokens_available: 15823797   # --wrap to 20M budget = 1.26 epoch (recorded)
+  new_task_train_tokens_available: 18896667  # --wrap to 20M budget = 1.06 epoch (recorded)
+
+schedule:
+  warmup_frac: 0.02
+  decay_frac: 0.10
+  peak_lr: 6.0e-4
+  min_lr: 6.0e-5
+  ext_phase_lr: "min_lr_constant"
+  lr_at: "warmup=round(.02*6104)=122; stable to int(.9*6104)=5493; cosine to 6104; then min_lr constant"
+
+sft:
+  batch_tokens: 32768
+  tokens: 20000000              # nominal; 611*32768 = 20,021,248 (actual)
+  steps: 611
+  warmup_frac: 0.02             # ceil(0.02*611)=13 steps
+  lr_after_warmup: constant
+  post_wd: 0.01
+  lr_grid: [0.0001, 0.0003, 0.001]
+  eval_every_steps: 12
+  eval_points: 50               # 12..600 + final 611
+  datasets:
+    E1: sft
+    E2: new_task
+  wrap: true
+
+determinism:
+  deterministic_flags: present   # cudnn deterministic/benchmark false, CUBLAS_WORKSPACE_CONFIG=:4096:8
+  bitwise_resume: false          # audit ENG-02: resume drift ~1e-6; report as statistical equivalence
+  drift_baseline: "audit_g1/ENG_AUDIT.md (96-step resume test: Δloss ~1e-6)"
+  single_gpu: true
+
+seeds: [0, 1, 2, 3, 4]
+wd_levels: [0.01, 0.03, 0.1, 0.3, 1.0]
+sft_seed_rule: "SFT seed = 0 (fixed) for all SFT runs; pretraining seed varies"
+
+g1_frozen:                    # back-filled after G1 (preregistration.json sha 5f9c1ea6...)
+  eta_peak: 0.0006
+  lr_star: 0.0001
+  L_star: 3.1576595683638997
+  sesoi_E1_2pct: 0.06420776965542793
+  sesoi_E1_denominator: 3.210388482771396
+  sesoi_E2_20pct_tokens: 2005401.6
+  e2_median_ttt_step: 306
+  e2_median_ttt_tokens: 10027008
+  e2_target_step: 312
+  seed_sd_E1: 0.016692338308164936
+  h1a_gate_pass: true
+  h1a_spearman_rho: -1.0
+  h1a_perm_p_one_sided: 0.008333333333333333
+  h1a_relative_range: 0.8044075972277888
+  h1b_supported: false
+  preregistration_sha256: 5f9c1ea6a45297b7e36a041d0dd119080297cc261dfcb5c7219ea5ee6a294161
+
+budget:
+  mandatory_flops: 1.8156e18        # user-approved 2026-12-25 (D-023): includes E-arm E2 15 SFT (1.8e16)
+  mandatory_2_5_flops: 1.7976e18    # pre-2.6.1 baseline (reported 1.798e18)
+  optional_D_flops: 2.58e17
+  optional_R_flops: 5.94e17
+  e_arm_e2_15_sft_flops: 1.8e16     # APPROVED 2026-12-25 ("批准"); included in mandatory above
+  approved_date: 2026-12-25
+
+g1_used_flops:
+  a_seed0_5runs: 2.4e17
+  seed1_4_midwd_tnorm: 4.8e16
+  lr_sweep: 3.6e15
+  e1_calib_30: 3.6e16
+  e2_calib_30: 3.6e16
+  seed_sd_4: 4.8e15
+  total: 3.684e17
+
+pending_g1:                   # kept for backward compatibility; values filled (was null before G1)
+  peak_lr: 0.0006
+  min_lr: 6.0e-5
+  lr_star: 0.0001
+  L_star: 3.1576595683638997
+  anchor_alpha_levels: null    # Level-3 exploratory; deferred to G7; not a G1 gate (D-019)
+  ood_domain: "code (codeparrot-clean-valid, python)"
+  new_task_dataset: "wikitext-103 (train -> SFT; validation -> eval)"
+  retention_dataset: "FineWeb shard 000 tail (13-gram decontaminated)"
+  memory_probe_set: "data/tok/mem_probe.npz (1024 train + 1024 test; ctx128/suf32)"
+  seed_sd_estimate: 0.016692338308164936
+  n_seeds_required: 5
+  data_sha256: "see data/tok/stats.json (pretrain 7004b9a4...)"

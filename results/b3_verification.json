@@ -1,0 +1,274 @@
+{
+  "ood_code vs sft": {
+    "eval": "ood_code",
+    "train": "sft",
+    "eval_tokens": 331486,
+    "positions": 331474,
+    "hit_positions": 565,
+    "hit_fraction_positions": 0.0017045077441971315,
+    "covered_tokens": 2209,
+    "covered_token_fraction": 0.006663931508419662,
+    "docs_total": 163,
+    "docs_with_hit": 39,
+    "docs_hit_fraction": 0.2392638036809816,
+    "top_doc_share_of_hits": 0.22654867256637168,
+    "samples": [
+      {
+        "pos": 41,
+        "text": "from django.http import Http"
+      },
+      {
+        "pos": 42,
+        "text": "django.http import HttpR"
+      },
+      {
+        "pos": 43,
+        "text": "jango.http import HttpRes"
+      },
+      {
+        "pos": 44,
+        "text": "ango.http import HttpResp"
+      },
+      {
+        "pos": 45,
+        "text": "o.http import HttpResponse"
+      }
+    ]
+  },
+  "new_task_eval vs new_task": {
+    "eval": "new_task_eval",
+    "train": "new_task",
+    "eval_tokens": 308343,
+    "positions": 308331,
+    "hit_positions": 4008,
+    "hit_fraction_positions": 0.012999017289860571,
+    "covered_tokens": 10609,
+    "covered_token_fraction": 0.034406488877645997,
+    "docs_total": 2387,
+    "docs_with_hit": 443,
+    "docs_hit_fraction": 0.18558860494344365,
+    "top_doc_share_of_hits": 0.07460079840319361,
+    "samples": [
+      {
+        "pos": 836,
+        "text": ". = = Life cycle = = Female"
+      },
+      {
+        "pos": 877,
+        "text": "imetres ( 3 @.@ 1 – 3 @."
+      },
+      {
+        "pos": 878,
+        "text": "etres ( 3 @.@ 1 – 3 @.@"
+      },
+      {
+        "pos": 1154,
+        "text": "15 mm ( 0 @.@ 59 in )"
+      },
+      {
+        "pos": 1155,
+        "text": "mm ( 0 @.@ 59 in ) ,"
+      }
+    ]
+  },
+  "val vs sft": {
+    "eval": "val",
+    "train": "sft",
+    "eval_tokens": 2467678,
+    "positions": 2467666,
+    "hit_positions": 20,
+    "hit_fraction_positions": 8.104824558915185e-06,
+    "covered_tokens": 140,
+    "covered_token_fraction": 5.6733496023387166e-05,
+    "docs_total": 3760,
+    "docs_with_hit": 8,
+    "docs_hit_fraction": 0.002127659574468085,
+    "top_doc_share_of_hits": 0.45,
+    "samples": [
+      {
+        "pos": 573518,
+        "text": "the Cincinnati Bengals in Super Bowl"
+      },
+      {
+        "pos": 573519,
+        "text": "Cincinnati Bengals in Super Bowl L"
+      },
+      {
+        "pos": 573520,
+        "text": "incinnati Bengals in Super Bowl LV"
+      },
+      {
+        "pos": 573521,
+        "text": "innati Bengals in Super Bowl LVI"
+      },
+      {
+        "pos": 1039868,
+        "text": "What do you find to be the most challenging aspect of"
+      }
+    ]
+  },
+  "val vs new_task": {
+    "eval": "val",
+    "train": "new_task",
+    "eval_tokens": 2467678,
+    "positions": 2467666,
+    "hit_positions": 8,
+    "hit_fraction_positions": 3.2419298235660744e-06,
+    "covered_tokens": 80,
+    "covered_token_fraction": 3.241914058479267e-05,
+    "docs_total": 3760,
+    "docs_with_hit": 6,
+    "docs_hit_fraction": 0.0015957446808510637,
+    "top_doc_share_of_hits": 0.25,
+    "samples": [
+      {
+        "pos": 391936,
+        "text": "the Roman Catholic Diocese of Salford"
+      },
+      {
+        "pos": 702188,
+        "text": "theoretical physicist and cosmologist"
+      },
+      {
+        "pos": 1073288,
+        "text": "of the Cuban Revolutionary Armed Forces"
+      },
+      {
+        "pos": 1092246,
+        "text": "Oakland Raiders and the Carolina Pant"
+      },
+      {
+        "pos": 1092247,
+        "text": "akland Raiders and the Carolina Panthers"
+      }
+    ]
+  },
+  "test vs sft": {
+    "eval": "test",
+    "train": "sft",
+    "eval_tokens": 2476486,
+    "positions": 2476474,
+    "hit_positions": 16,
+    "hit_fraction_positions": 6.460798700087301e-06,
+    "covered_tokens": 76,
+    "covered_token_fraction": 3.0688645120545805e-05,
+    "docs_total": 3784,
+    "docs_with_hit": 5,
+    "docs_hit_fraction": 0.001321353065539112,
+    "top_doc_share_of_hits": 0.5625,
+    "samples": [
+      {
+        "pos": 127269,
+        "text": ". It's amazing to see how far we've come"
+      },
+      {
+        "pos": 511062,
+        "text": "Ahuachapán, El Salvador"
+      },
+      {
+        "pos": 511063,
+        "text": "huachapán, El Salvador,"
+      },
+      {
+        "pos": 567722,
+        "text": "design philosophy emphasizes code readability"
+      },
+      {
+        "pos": 1637748,
+        "text": "dashes of Angostura bitters. G"
+      }
+    ]
+  },
+  "test vs new_task": {
+    "eval": "test",
+    "train": "new_task",
+    "eval_tokens": 2476486,
+    "positions": 2476474,
+    "hit_positions": 6,
+    "hit_fraction_positions": 2.4227995125327382e-06,
+    "covered_tokens": 66,
+    "covered_token_fraction": 2.665066549942136e-05,
+    "docs_total": 3784,
+    "docs_with_hit": 4,
+    "docs_hit_fraction": 0.0010570824524312897,
+    "top_doc_share_of_hits": 0.3333333333333333,
+    "samples": [
+      {
+        "pos": 339751,
+        "text": "Mark Buehrle and R.A. Dic"
+      },
+      {
+        "pos": 339752,
+        "text": "Buehrle and R.A. Dickey"
+      },
+      {
+        "pos": 1786791,
+        "text": "by the Society for the Protection of Ancient Buildings"
+      },
+      {
+        "pos": 1987137,
+        "text": "F.E.A.R. Extraction Point"
+      },
+      {
+        "pos": 1987208,
+        "text": "F.E.A.R. Extraction Point"
+      }
+    ]
+  },
+  "retention vs sft": {
+    "eval": "retention",
+    "train": "sft",
+    "eval_tokens": 2462647,
+    "positions": 2462635,
+    "hit_positions": 26,
+    "hit_fraction_positions": 1.0557796831442743e-05,
+    "covered_tokens": 218,
+    "covered_token_fraction": 8.852263438487124e-05,
+    "docs_total": 3850,
+    "docs_with_hit": 14,
+    "docs_hit_fraction": 0.0036363636363636364,
+    "top_doc_share_of_hits": 0.11538461538461539,
+    "samples": [
+      {
+        "pos": 72418,
+        "text": "reinstall the operating system. To do this, you"
+      },
+      {
+        "pos": 332445,
+        "text": "for (i = 0; i < n; i++"
+      },
+      {
+        "pos": 332446,
+        "text": "(i = 0; i < n; i++)"
+      },
+      {
+        "pos": 432383,
+        "text": "whole grains such as oatmeal, quinoa"
+      },
+      {
+        "pos": 432384,
+        "text": "grains such as oatmeal, quinoa,"
+      }
+    ]
+  },
+  "retention vs new_task": {
+    "eval": "retention",
+    "train": "new_task",
+    "eval_tokens": 2462647,
+    "positions": 2462635,
+    "hit_positions": 1,
+    "hit_fraction_positions": 4.06069108901644e-07,
+    "covered_tokens": 13,
+    "covered_token_fraction": 5.278872692675808e-06,
+    "docs_total": 3850,
+    "docs_with_hit": 1,
+    "docs_hit_fraction": 0.00025974025974025974,
+    "top_doc_share_of_hits": 1.0,
+    "samples": [
+      {
+        "pos": 1423013,
+        "text": "the Second World War broke out in September 1939"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# large data / checkpoints (not in git; Zenodo)
+data/
+runs/
+logs/
+*.bin
+*.pt
+*.npy
+*.npz
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+*.tmp
+screen*.png
+terminal_monitor*.log
+amd_*.*
+readme_tmp.md

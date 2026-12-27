@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "study": "SFRT-100M bridge",
+    "version": "1.1",
+    "date": "2026-12-28",
+    "status": "frozen_before_main_runs_after_audit_review",
+    "note": "新规模、新预注册；不改 sfrt/preregistration.json 2.6.1。"
+  },
+  "model": {
+    "arch": "L=10,d=768,H=12,ff=3072,V=8192,tied_emb,RoPE,RMSNorm,SwiGLU,dropout=0,seq=512",
+    "nparams": 100679424,
+    "dtype": "bf16",
+    "hardware": "MI300X 192GB (ROCm), single GPU"
+  },
+  "data": {
+    "pretrain": "sfrt pretrain.bin (800,000,000 tokens, same as 10M)",
+    "tokenizer": "spm.model BPE 8192",
+    "tpp_norm": 2,
+    "tpp_ext": 8,
+    "eval": {
+      "E1_dataset": "ood_code.bin (331,486 tokens)",
+      "sft": "sft.bin"
+    }
+  },
+  "schedule": {
+    "batch_tokens": 32768,
+    "micro_seqs": 16,
+    "accum": 4,
+    "warmup_frac": 0.02,
+    "cos_frac": 0.1,
+    "steps_norm": 6104,
+    "steps_ext": 24415,
+    "lr_norm_steps": 6104,
+    "peak_lr": 0.0006,
+    "peak_lr_status": "provisional (611-step 4-point single-seed sweep); recheck at 6104 steps before 5-seed main",
+    "min_lr": 6e-05,
+    "ext_phase_lr": "min_lr constant",
+    "optimizer": "AdamW(0.9,0.95,eps1e-8), clip 1.0, wd ndim>=2"
+  },
+  "arms": {
+    "A-0.1": "wd=0.1, steps 0->24415",
+    "E": "resume A-0.1 ckpt_6104 with wd=0, steps 6104->24415 (prefix identical)"
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "primary_endpoint": {
+    "name": "E1_100M",
+    "def": "SFT on sft.bin 611 steps (post_wd=0.01, lr* 100M-calibrated) -> final ood_code val_loss"
+  },
+  "sft": {
+    "steps": 611,
+    "batch_tokens": 32768,
+    "post_wd": 0.01,
+    "lr_grid_calibration": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "lr_calibration": "seed0 A-0.1 T_ext ckpt; pick min ood_code val_loss; recalibrated at 100M",
+    "note": "post_wd=0.01 inherited from 10M; lr* re-calibrated"
+  },
+  "analysis_plan": {
+    "H7_100M": {
+      "contrast": "Delta_s = E1(E_s) - E1(A-0.1_s), s=0..4",
+      "test": "one-sided exact paired sign-flip permutation (2^5=32), predicted E lower (Delta<0)",
+      "descriptive": "paired t (df=4), t-CI, bootstrap CI (secondary), leave-one-seed-out",
+      "sesoi": "2% relative to seed0 A-0.1 T_ext E1 at lr*, frozen before test",
+      "decision": "support if one-sided p<0.05 and |Delta|>=SESOI; refute if CI upper<=SESOI and direction opposite/ns; else undecided"
+    },
+    "no_confirmatory_100M": [
+      "H2-H6",
+      "E2",
+      "V",
+      "E3"
+    ]
+  },
+  "limitations": [
+    "TPP=8 vs 10M TPP=80: direction robustness only, no dose conclusions",
+    "10M-100M absolute values not comparable (bf16/ROCm/MI300X vs fp16/CUDA/2080Ti)",
+    "n=5, seed0 reused for lr selection",
+    "no H2-H6/E2/V/E3 at 100M"
+  ],
+  "resume_protocol": {
+    "save_every_steps": 1500,
+    "resume": "restores model/opt/scaler/step; pos=step*32768; fixed data order; lr from step schedule; wd from --wd; RNG not restored (dropout 0); no hash check across breaks"
+  },
+  "initial_lr_sweep": {
+    "3e-4": 4.72679,
+    "6e-4": 4.72131,
+    "1.2e-3": 4.7737,
+    "2.4e-3": 4.99881,
+    "steps": 611
+  },
+  "status_notes": "A-0.1-s0 & E-s0 interrupted by instance time limit; ckpt_6104 and periodic ckpts exist; resume from latest ckpt."
+}

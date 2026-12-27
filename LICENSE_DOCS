@@ -1,0 +1,9 @@
+All documentation, reports, pre-registration documents, and textual outputs in this package
+(everything under `docs/`, `prereg/`, `results/*.json`, `results/*.csv`, plus README.md and
+CITATION.cff) are licensed under the Creative Commons Attribution 4.0 International licence
+(CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/
+
+Code under `code/` and `audit/` is licensed under the MIT License (see `LICENSE`).
+
+Third-party datasets (FineWeb, codeparrot, WikiText-103, Alpaca, Dolly-15k, OASST1) keep their
+own licences and are not redistributed in this package.

@@ -1,0 +1,14 @@
+run_id,phase,ckpt,lr,seed
+calib-lr1e-4,sft_lr_calib,runs100/A-0.1-s0/ckpt_24415.pt,1e-4,0
+calib-lr3e-4,sft_lr_calib,runs100/A-0.1-s0/ckpt_24415.pt,3e-4,0
+calib-lr1e-3,sft_lr_calib,runs100/A-0.1-s0/ckpt_24415.pt,1e-3,0
+E1-A-0.1-s0,E1,runs100/A-0.1-s0/ckpt_24415.pt,lr*,0
+E1-A-0.1-s1,E1,runs100/A-0.1-s1/ckpt_24415.pt,lr*,1
+E1-A-0.1-s2,E1,runs100/A-0.1-s2/ckpt_24415.pt,lr*,2
+E1-A-0.1-s3,E1,runs100/A-0.1-s3/ckpt_24415.pt,lr*,3
+E1-A-0.1-s4,E1,runs100/A-0.1-s4/ckpt_24415.pt,lr*,4
+E1-E-s0,E1,runs100/E-s0/ckpt_24415.pt,lr*,0
+E1-E-s1,E1,runs100/E-s1/ckpt_24415.pt,lr*,1
+E1-E-s2,E1,runs100/E-s2/ckpt_24415.pt,lr*,2
+E1-E-s3,E1,runs100/E-s3/ckpt_24415.pt,lr*,3
+E1-E-s4,E1,runs100/E-s4/ckpt_24415.pt,lr*,4

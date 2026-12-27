@@ -1,0 +1,379 @@
+{
+  "meta": {
+    "study": "SFRT",
+    "doc_version": "2.6.1",
+    "file": "sfrt2.6.md (amendment of sfrt2.5.md; 2.5 preserved)",
+    "status": "frozen_after_G2_approval",
+    "note": "2.6 (user-approved 2026-12-25): primary question = extension-phase WD timing (E vs A-0.1), H7 primary; H2-H6 replication/diagnostic. G1 冻结时填入 pending_g1 字段并记录 SHA256 与日期。",
+    "frozen_date": "2026-12-25",
+    "g2_approval": {
+      "date": "2026-12-25",
+      "note": "user '批准': G2 start approved; E-arm E2 15 SFT budget 1.8e16 approved (D-023)"
+    }
+  },
+  "frozen_design": {
+    "claim_levels": [
+      "P1 primary (2.6): extension-phase WD timing causal effect (E vs A-0.1, prefix-identical) at T_ext on E1 (H7)",
+      "R1 replication (2.6): pre-WD x progress (H2/H3/H4) and pre-WD x post-WD interaction (H6), reported as replication/boundary",
+      "Level 3 exploratory"
+    ],
+    "confirmatory_family": [
+      "H7"
+    ],
+    "replication_family": [
+      "H2",
+      "H3",
+      "H4",
+      "H6"
+    ],
+    "gate": "H1a",
+    "wd_levels": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "token_progress": {
+      "T_norm_tok_per_param": 20,
+      "T_ext_tok_per_param": 80,
+      "note": "T_ext is 'extended pretraining package', not overtraining"
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "data": {
+      "pretrain_tokens": 800000000,
+      "tpp_norm_uses_first_fraction": 0.25,
+      "single_epoch": true,
+      "e1_dataset": "sft",
+      "e2_dataset": "new_task"
+    },
+    "schedule": {
+      "batch_tokens": 32768,
+      "warmup_frac": 0.02,
+      "decay_frac": 0.1,
+      "min_lr_frac_of_peak": 0.1,
+      "steps_norm": 6104,
+      "steps_ext": 24415,
+      "ext_phase_lr": "min_lr_constant",
+      "note": "peak_lr and min_lr values are set in pending_g1 after G1 LR sweep"
+    },
+    "model_10m": {
+      "seq_len": 512,
+      "n_layers": 6,
+      "n_heads": 8,
+      "d_model": 320,
+      "d_ff": 853,
+      "vocab_size": 8192,
+      "tie_word_embeddings": true,
+      "norm": "RMSNorm",
+      "positional": "RoPE",
+      "dropout": 0,
+      "approx_params": 9996160
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "eps": 1e-08,
+      "grad_clip": 1.0,
+      "wd_param_rule": "ndim>=2 (including embeddings); exclude 1D bias/norm"
+    },
+    "precision": "fp16 AMP + GradScaler",
+    "sft_freeze": {
+      "batch_tokens": 32768,
+      "tokens": 20000000,
+      "steps": 611,
+      "warmup_frac": 0.02,
+      "lr_after_warmup": "constant_no_decay",
+      "post_wd_fixed": 0.01,
+      "sft_lr_grid": [
+        0.0001,
+        0.0003,
+        0.001
+      ],
+      "eval_every_steps": 12,
+      "eval_points": 50
+    },
+    "channelA_E1": {
+      "dataset": "sft",
+      "grid": "50 checkpoints x 3 LR = 150 SFT",
+      "E1": "OOD loss at shared lr* (final, step 611)"
+    },
+    "channelE2": {
+      "dataset": "new_task",
+      "grid": "50 checkpoints x 3 LR = 150 SFT",
+      "E2": "tokens-to-target (right-censored at B=20M), L* from G1 new_task calibration",
+      "envelope": "secondary optimistic; per-LR curves reported"
+    },
+    "channelB_H6": {
+      "pre_wd": [
+        0.01,
+        0.1,
+        1.0
+      ],
+      "post_wd": [
+        0.0,
+        0.01,
+        0.1
+      ],
+      "shared_cells_with_A": "post_wd=0.01 (3 cells)",
+      "sft_lr_grid": "lr* (single, shared)",
+      "model": "E1 ~ log10(pre_wd) x post_cat + C(seed); primary 2 df interaction"
+    },
+    "arms": {
+      "E": "mandatory; prefix identical to A-0.1-T_norm; ext_wd=0; resume with full state",
+      "D": "optional; full-run dose-matched; cannot isolate extension phase",
+      "R": "optional; repeat-data comparison; comparator is A-<wd>-T_norm"
+    },
+    "value_criterion": "V (secondary, 2.5): T_norm 3 pre x 3 post cells; LOSO selection (4-seed mean argmin E1); staged pool (9) vs single-stage pool (3, post=0.01); V_s = E1_selS - E1_selF; paired bootstrap CI",
+    "budget_flops": {
+      "mandatory": 1.8156e+18,
+      "optional_D": 2.58e+17,
+      "optional_R": 5.94e+17,
+      "conditional_8seeds": 1.08e+18,
+      "e_arm_e2_15_sft": 1.8e+16,
+      "mandatory_2_5_pre_approval": 1.7976e+18
+    }
+  },
+  "analysis_plan": {
+    "layers": {
+      "within_run": "Delta y_{w,s} = y(T_ext) - y(T_norm) (25 values); H2: intercept of Delta ~ 1 + C(seed), one-sided; H3: Delta ~ poly(log WD,2) + C(seed), primary quadratic<0 one-sided",
+      "between_run": "y(T_ext) ~ poly(log WD,2) + C(seed); H4 quadratic 1 df",
+      "level2": "E1(T_norm) ~ log10(pre) x post_cat + C(seed); H6 2 df interaction"
+    },
+    "H7": {
+      "outcome": "E1(T_ext)",
+      "contrast": "paired by seed: Delta_s = E1(E_s) - E1(A-0.1_s), s=0..4",
+      "test": "one-sided exact paired sign-flip permutation (2^5=32); report paired t and bootstrap CI descriptively",
+      "direction": "E (ext_wd=0) lower E1 than A-0.1 (ext_wd=0.1) is predicted by 'WD beneficial only with LR decay'",
+      "sesoi": "same as E1 (2% relative, G1 calibration mean OOD loss)",
+      "role": "primary confirmatory (2.6)"
+    },
+    "sensitivity": "(1|seed) LMM only as sensitivity; pre-registered OLS is primary",
+    "H1a": {
+      "criterion": [
+        "G1: exact permutation one-sided p<0.05 for Spearman rho(theta_norm, log WD), n=5",
+        "relative range (max-min)/mean(5 levels) >= 0.05"
+      ],
+      "ci_rule": "95% CI only from G2 5-seed data; not a G1 gate",
+      "denominator": "mean of the 5 level means"
+    },
+    "H1b": {
+      "criterion": "memorization probe decreases with WD; descriptive; failure does not block H2-H6",
+      "role": "secondary mechanism"
+    },
+    "H2": {
+      "outcome": "E2",
+      "contrast": "Delta RMST(B) = RMST(T_ext)-RMST(T_norm), equally averaged over 5 WD, paired by seed, one-sided",
+      "decision": "CI lower bound > SESOI => support; CI upper <= SESOI => refute; else undecided"
+    },
+    "H3": {
+      "outcome": "E2",
+      "term": "Delta RMST_w ~ poly(log WD,2); primary quadratic < 0 (one-sided); secondary 2 df joint"
+    },
+    "H4": {
+      "outcome": "E1(T_ext)",
+      "term": "quadratic (log WD) > 0 (loss U); support requires vertex inside 5 levels and endpoints-mean minus best >= SESOI"
+    },
+    "H5": {
+      "outcome": "E3",
+      "role": "exploratory diagnostic (demoted in 2.5); not confirmatory"
+    },
+    "E3_LOSO": {
+      "pool": "A cells: 5 WD x 2 progress",
+      "selection": "argmin val loss vs argmin E1 on 4-seed means, evaluate on held-out seed",
+      "stat": "mean of 5 paired regrets, paired bootstrap 95% CI"
+    },
+    "E2_analysis": {
+      "unit": "(cell, seed) (T,delta); RMST(B) per cell from 5 seeds' KM (10 cell scalars)",
+      "estimand": "RMST(B) difference",
+      "B_tokens": 20000000,
+      "CI": "seed-paired bootstrap (5000 reps), not C(seed)",
+      "secondary": [
+        "KM curve",
+        "log-rank (paired/permutation)",
+        "censoring fraction",
+        "AUC",
+        "reach fraction at B"
+      ]
+    },
+    "multiplicity": "2.6: primary family = {H7} (single test); replication family = {H2,H3,H4,H6} Holm separately, labelled replication/exploratory; H1a gate not in family; H5/E3/V secondary or exploratory",
+    "seeding_rule": "start 5 seeds; seed SD from A's 5 seeds; extend to 8 only under blinded SD rule (doc 2.5 sec 8); final analysis on all 8; conditional budget +1.08e18; never shrink SESOI",
+    "sesoi": {
+      "E1": "2% relative, denominator = mean OOD loss of G1 calibration set (seed0 10 checkpoints)",
+      "E2": "20% of median tokens-to-target of G1 calibration set on new_task",
+      "E3": "2% relative (diagnostic only)",
+      "V": "2% relative, same E1 denominator"
+    }
+  },
+  "pending_g1": {
+    "peak_lr": 0.0006,
+    "min_lr": 5.9999999999999995e-05,
+    "lr_star": 0.0001,
+    "L_star": 3.1576595683638997,
+    "anchor_alpha_levels": null,
+    "ood_domain": "code (codeparrot-clean-valid, python)",
+    "new_task_dataset": "wikitext-103 (train for SFT; validation as eval)",
+    "retention_dataset": "FineWeb shard 000 tail (13-gram decontaminated)",
+    "memory_probe_set": "data/tok/mem_probe.npz (1024 train + 1024 test probes; ctx 128, suf 32)",
+    "seed_sd_estimate": 0.016692338308164936,
+    "n_seeds_required": 5,
+    "data_sha256": {
+      "new_task": "65f0614debeff84b301fae34856b6e87f39930c136aed216b370b1013608db04",
+      "new_task_eval": "d9eb25a05618b3d1da73f62cedc875e08ff0bab22e9fe52d45ea599596c91ba7",
+      "ood_code": "9f09554a80c8a078bc442bd8a8b7873c188791f8b4ae4599fd34f9721617a882",
+      "pretrain": "7004b9a4f6afa27f28777d7d92b73288127b5197c60826c1f17726af32ebfa90",
+      "retention": "cdfeead79ef7bd3469fb4ce7a0830f44df972c02aa6dd99f38d6a7e5be30850e",
+      "sft": "a5453b53100df1033357b9abac8eae28b02589b46b2fac4b3ffa7f75f9708aea",
+      "test": "8fd5449e56ff9bd46c47d0e08154d2cc2d41229306121463184cb3f47421e031",
+      "val": "4129a7032106c15c46f66946f7b3b321a2942f0f7e6e9868a7ed10c2dca5de2c"
+    }
+  },
+  "decisions": [
+    {
+      "id": "R_ARM_STATUS",
+      "date": "2026-12-24",
+      "value": "optional",
+      "note": "keep R optional; finish mandatory experiments first; upgrade to confirmatory requires 2.6 and +5.94e17 FLOPs"
+    },
+    {
+      "id": "D1_H6",
+      "date": "2026-12-24",
+      "value": "H6 added as confirmatory; H5 demoted to exploratory; Holm family = H2/H3/H4/H6"
+    },
+    {
+      "id": "D2_E2_NEWTASK",
+      "date": "2026-12-24",
+      "value": "E2 measured via independent new_task fine-tune grid (+1.8e17) and new_task G1 calibration (+3.6e16)"
+    },
+    {
+      "id": "D3_VALUE_CRITERION",
+      "date": "2026-12-24",
+      "value": "value criterion V replaces E3 as main value check; E3 diagnostic only"
+    },
+    {
+      "id": "D4_E_ARM_MAIN",
+      "date": "2026-12-25",
+      "value": "user-approved 2.6: main question = extension-phase WD timing (E vs A-0.1); H7 primary confirmatory; H2-H6 replication/diagnostic; E2 terminology = adaptation speed (not plasticity); 10M = boundary/replication"
+    },
+    {
+      "id": "D5_E_ARM_E2",
+      "date": "2026-12-25",
+      "value": "user approved G2 start and E-arm E2 15 SFT (+1.8e16); mandatory 1.8156e18"
+    }
+  ],
+  "change_log": [
+    {
+      "version": "2.4",
+      "date": "2026-12-24",
+      "note": "audit remediation: E3 LOSO, config freeze, G1 calibration block, B lr*, seed block, E2 resolution, H1a criteria, resume/steps fields"
+    },
+    {
+      "version": "2.5",
+      "date": "2026-12-24",
+      "note": "user-approved D1/D2/D3: H6, E2 new_task, value criterion V; fixes: H4 direction, argmin E1, two-layer analysis, H1a exact test, SFT freeze, budget 1.798e18 (E1/E2 calibration reuse grids)"
+    },
+    {
+      "version": "2.6",
+      "date": "2026-12-25",
+      "note": "user-approved (novelty review): main question -> extension-phase WD timing; H7 primary confirmatory; H2-H6 replication/diagnostic; E2 renamed adaptation speed; 10M boundary/replication; no change to runs/budget"
+    },
+    {
+      "version": "2.6.1",
+      "date": "2026-12-25",
+      "note": "user approved: E-arm E2 15 SFT (1.8e16) included -> mandatory 1.8156e18; G2 start approved"
+    }
+  ],
+  "pending_g1_notes": {
+    "anchor_alpha_levels": "Level-3 exploratory parameter-anchoring arm (2.5 §5.7): not calibrated in G1, not part of confirmatory gate; deferred.",
+    "n_seeds_required": "5 (per 2.5 §8: start 5; conditional extension to 8 under blinded seed-SD rule)",
+    "seed_sd_estimate": "sample SD (ddof=1) of E1 across 5 seeds of mid-WD, T_norm, lr*: values [3.2695024681344482, 3.278257837502962, 3.2399902943462795, 3.269435536353094, 3.28284762083719]"
+  },
+  "g1_calibration": {
+    "eta_peak": 0.0006,
+    "lr_sweep": {
+      "lrsw_0.0003": {
+        "lr": 0.0003,
+        "val_loss": 5.058059047692527
+      },
+      "lrsw_0.0006": {
+        "lr": 0.0006,
+        "val_loss": 4.850204287293536
+      },
+      "lrsw_0.0012": {
+        "lr": 0.0012,
+        "val_loss": 4.965793739491808
+      }
+    },
+    "E1_mean_by_lr": {
+      "0.0001": 3.210388482771396,
+      "0.0003": 3.223500131909167,
+      "0.001": 3.43523557592478
+    },
+    "E1_SESOI_denominator": 3.210388482771396,
+    "E1_SESOI_2pct": 0.06420776965542793,
+    "lr_star": 0.0001,
+    "L_star": 3.1576595683638997,
+    "E2_median_tokens_to_target": 10027008.0,
+    "E2_SESOI_20pct_tokens": 2005401.6,
+    "seed_sd_E1": 0.016692338308164936,
+    "seed_E1_values": [
+      3.2695024681344482,
+      3.278257837502962,
+      3.2399902943462795,
+      3.269435536353094,
+      3.28284762083719
+    ],
+    "H1a": {
+      "norms": {
+        "0.01": 172.5696258544922,
+        "0.03": 167.02565002441406,
+        "0.1": 149.22193908691406,
+        "0.3": 112.94465637207031,
+        "1.0": 65.25839233398438
+      },
+      "spearman_rho": -0.9999999999999999,
+      "exact_perm_p_one_sided": 0.008333333333333333,
+      "relative_range": 0.8044075972277888,
+      "gate_pass": true
+    },
+    "H1b": {
+      "train_nll": [
+        3.566208451986313,
+        3.569461941719055,
+        3.5695377588272095,
+        3.5630983710289,
+        3.611055001616478
+      ],
+      "ctrl_nll": [
+        3.672031283378601,
+        3.670637369155884,
+        3.667368307709694,
+        3.6694414913654327,
+        3.708316594362259
+      ],
+      "gap": [
+        0.10582283139228821,
+        0.10117542743682861,
+        0.09783054888248444,
+        0.10634312033653259,
+        0.09726159274578094
+      ],
+      "wd": [
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0
+      ],
+      "spearman_train_nll_vs_logwd": 0.39999999999999997,
+      "spearman_gap_vs_logwd": -0.39999999999999997
+    }
+  }
+}

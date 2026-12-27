@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "SFRT: a pre-registered 10M boundary study of weight-decay schedules and plasticity"
+type: software
+version: 1.0.2
+date-released: 2026-12-28
+authors:
+  - name: "myh982516"
+    affiliation: "Independent researcher"
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/myh982516/sfrt"
+doi: "10.5281/zenodo.ZENODO_RECORD_ID"
+keywords:
+  - weight decay
+  - pretraining
+  - plasticity
+  - LLM
+  - pre-registration
+  - negative result
+  - replication
+abstract: >-
+  Pre-registered 10M boundary study (FineWeb 0.8B tokens, 80 tokens/param, 5 seeds) of weight-decay
+  (WD) schedules across training progress and after SFT. Primary hypothesis (extension-phase WD
+  timing) was not supported (effect 0.29% vs SESOI 2%, direction opposite); replication family
+  H2-H6 showed no robust support. Includes independent audit (v1.0.2) and a 100M bridge design.

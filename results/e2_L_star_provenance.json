@@ -1,0 +1,323 @@
+{
+  "rule": "sample median over the 10 calibration envelopes; candidate target steps on the eval grid within 40-70% of 611; pick candidate whose median first-reaching step (ttt, censored at 611) is closest to 50% (305.5)",
+  "n_curves": 10,
+  "eval_steps_per_curve": 51,
+  "candidates": [
+    {
+      "target_step": 252,
+      "L": 3.1740462650461367,
+      "median_ttt": 276.0,
+      "median_tokens": 9043968.0,
+      "in_40_70": true,
+      "ttt": [
+        420,
+        204,
+        420,
+        192,
+        372,
+        180,
+        348,
+        132,
+        432,
+        180
+      ]
+    },
+    {
+      "target_step": 264,
+      "L": 3.171417060297017,
+      "median_ttt": 282.0,
+      "median_tokens": 9240576.0,
+      "in_40_70": true,
+      "ttt": [
+        444,
+        216,
+        444,
+        204,
+        372,
+        180,
+        348,
+        132,
+        432,
+        180
+      ]
+    },
+    {
+      "target_step": 276,
+      "L": 3.1678012919921583,
+      "median_ttt": 288.0,
+      "median_tokens": 9437184.0,
+      "in_40_70": true,
+      "ttt": [
+        444,
+        216,
+        444,
+        204,
+        384,
+        180,
+        360,
+        132,
+        444,
+        180
+      ]
+    },
+    {
+      "target_step": 288,
+      "L": 3.172618046245163,
+      "median_ttt": 276.0,
+      "median_tokens": 9043968.0,
+      "in_40_70": true,
+      "ttt": [
+        444,
+        204,
+        444,
+        204,
+        372,
+        180,
+        348,
+        132,
+        432,
+        180
+      ]
+    },
+    {
+      "target_step": 300,
+      "L": 3.1675919289573966,
+      "median_ttt": 294.0,
+      "median_tokens": 9633792.0,
+      "in_40_70": true,
+      "ttt": [
+        456,
+        216,
+        444,
+        204,
+        384,
+        204,
+        372,
+        132,
+        444,
+        180
+      ]
+    },
+    {
+      "target_step": 312,
+      "L": 3.1576595683638997,
+      "median_ttt": 306.0,
+      "median_tokens": 10027008.0,
+      "in_40_70": true,
+      "ttt": [
+        480,
+        228,
+        468,
+        228,
+        444,
+        216,
+        384,
+        156,
+        480,
+        216
+      ]
+    },
+    {
+      "target_step": 324,
+      "L": 3.1545531209491893,
+      "median_ttt": 330.0,
+      "median_tokens": 10813440.0,
+      "in_40_70": true,
+      "ttt": [
+        480,
+        240,
+        480,
+        240,
+        444,
+        216,
+        420,
+        168,
+        480,
+        216
+      ]
+    },
+    {
+      "target_step": 336,
+      "L": 3.1568543701631198,
+      "median_ttt": 312.0,
+      "median_tokens": 10223616.0,
+      "in_40_70": true,
+      "ttt": [
+        480,
+        228,
+        468,
+        228,
+        444,
+        216,
+        396,
+        156,
+        480,
+        216
+      ]
+    },
+    {
+      "target_step": 348,
+      "L": 3.1484935769415014,
+      "median_ttt": 354.0,
+      "median_tokens": 11599872.0,
+      "in_40_70": true,
+      "ttt": [
+        552,
+        264,
+        552,
+        252,
+        456,
+        228,
+        444,
+        180,
+        552,
+        216
+      ]
+    },
+    {
+      "target_step": 360,
+      "L": 3.148007003424664,
+      "median_ttt": 360.0,
+      "median_tokens": 11796480.0,
+      "in_40_70": true,
+      "ttt": [
+        552,
+        276,
+        552,
+        252,
+        456,
+        228,
+        444,
+        180,
+        552,
+        216
+      ]
+    },
+    {
+      "target_step": 372,
+      "L": 3.141374808090696,
+      "median_ttt": 378.0,
+      "median_tokens": 12386304.0,
+      "in_40_70": true,
+      "ttt": [
+        576,
+        312,
+        564,
+        276,
+        480,
+        240,
+        444,
+        192,
+        564,
+        240
+      ]
+    },
+    {
+      "target_step": 384,
+      "L": 3.1377616927248804,
+      "median_ttt": 384.0,
+      "median_tokens": 12582912.0,
+      "in_40_70": true,
+      "ttt": [
+        588,
+        312,
+        588,
+        276,
+        552,
+        240,
+        456,
+        204,
+        576,
+        240
+      ]
+    },
+    {
+      "target_step": 396,
+      "L": 3.1370777593189305,
+      "median_ttt": 384.0,
+      "median_tokens": 12582912.0,
+      "in_40_70": true,
+      "ttt": [
+        600,
+        312,
+        588,
+        312,
+        552,
+        240,
+        456,
+        204,
+        576,
+        264
+      ]
+    },
+    {
+      "target_step": 408,
+      "L": 3.1362415652037914,
+      "median_ttt": 384.0,
+      "median_tokens": 12582912.0,
+      "in_40_70": true,
+      "ttt": [
+        611,
+        312,
+        600,
+        312,
+        552,
+        264,
+        456,
+        204,
+        588,
+        264
+      ]
+    },
+    {
+      "target_step": 420,
+      "L": 3.1310844374417672,
+      "median_ttt": 414.0,
+      "median_tokens": 13565952.0,
+      "in_40_70": true,
+      "ttt": [
+        611,
+        348,
+        611,
+        312,
+        564,
+        276,
+        480,
+        204,
+        611,
+        300
+      ]
+    }
+  ],
+  "chosen": {
+    "target_step": 312,
+    "L": 3.1576595683638997,
+    "median_ttt": 306.0,
+    "median_tokens": 10027008.0,
+    "in_40_70": true,
+    "ttt": [
+      480,
+      228,
+      468,
+      228,
+      444,
+      216,
+      384,
+      156,
+      480,
+      216
+    ]
+  },
+  "L_star": 3.1576595683638997,
+  "median_ttt": 306.0,
+  "median_tokens": 10027008.0,
+  "budget_611x32768": 20021248,
+  "median_fraction_of_611x32768": 0.5008183306055647,
+  "sesoi_20pct": 2005401.6,
+  "note": "median ttt 306 = mean of the 5th/6th order stats (228, 384) because n=10",
+  "provenance": {
+    "script": "audit_g1/e2_lstar_provenance.py",
+    "generated_at": "2026-12-25",
+    "state_was": "state.json lacks target_step/ttt (added by this file)"
+  }
+}

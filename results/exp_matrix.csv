@@ -1,0 +1,25 @@
+cell_id,channel,role,pre_wd,ext_wd,progress,horizon_tokens,horizon_steps,data_mode,sft_tokens,post_wd,sft_lr_grid,anchor_alpha,n_seeds,seeds,resume_from,note
+A-0.01-T_norm,A,mandatory,0.01,0.01,T_norm,200000000,6104,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.01-T_ext,A,mandatory,0.01,0.01,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.03-T_norm,A,mandatory,0.03,0.03,T_norm,200000000,6104,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.03-T_ext,A,mandatory,0.03,0.03,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.1-T_norm,A,mandatory,0.1,0.1,T_norm,200000000,6104,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.1-T_ext,A,mandatory,0.1,0.1,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.3-T_norm,A,mandatory,0.3,0.3,T_norm,200000000,6104,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-0.3-T_ext,A,mandatory,0.3,0.3,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-1-T_norm,A,mandatory,1,1,T_norm,200000000,6104,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+A-1-T_ext,A,mandatory,1,1,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,统一后训练(仪器)；E1固定lr*，E2用lr包络；同 run 双检查点
+E-ext-wd0,E,mandatory,0.1,0,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,A-0.1-T_norm,延长段 λ=0；从 A-0.1-T_norm 检查点(含优化器)续训；steps_to_run=18311；前缀轨迹须与 A-0.1 一致
+D-fullrun-dose-match,D,optional,0.0759,0.0759,T_ext,800000000,24415,fresh,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,,全程累计剂量匹配臂(可选)：全程λ缩放，前T_norm轨迹已不同，不能隔离延长阶段剂量
+B-0.01-0,B,mandatory,0.01,0.01,T_norm,200000000,6104,fresh,20000000,0,lr*,,5,0;1;2;3;4,,两阶段交叉；确认性目标 E1 用共享 lr*(1 个 LR)；post_wd=0.01 的 3 格与 Channel A 共用
+B-0.01-0.1,B,mandatory,0.01,0.01,T_norm,200000000,6104,fresh,20000000,0.1,lr*,,5,0;1;2;3;4,,两阶段交叉；确认性目标 E1 用共享 lr*(1 个 LR)；post_wd=0.01 的 3 格与 Channel A 共用
+B-0.1-0,B,mandatory,0.1,0.1,T_norm,200000000,6104,fresh,20000000,0,lr*,,5,0;1;2;3;4,,两阶段交叉；确认性目标 E1 用共享 lr*(1 个 LR)；post_wd=0.01 的 3 格与 Channel A 共用
+B-0.1-0.1,B,mandatory,0.1,0.1,T_norm,200000000,6104,fresh,20000000,0.1,lr*,,5,0;1;2;3;4,,两阶段交叉；确认性目标 E1 用共享 lr*(1 个 LR)；post_wd=0.01 的 3 格与 Channel A 共用
+B-1-0,B,mandatory,1,1,T_norm,200000000,6104,fresh,20000000,0,lr*,,5,0;1;2;3;4,,两阶段交叉；确认性目标 E1 用共享 lr*(1 个 LR)；post_wd=0.01 的 3 格与 Channel A 共用
+B-1-0.1,B,mandatory,1,1,T_norm,200000000,6104,fresh,20000000,0.1,lr*,,5,0;1;2;3;4,,两阶段交叉；确认性目标 E1 用共享 lr*(1 个 LR)；post_wd=0.01 的 3 格与 Channel A 共用
+X-anchor-calibrate-low,X,exploratory,0.1,0.1,T_norm,200000000,6104,fresh,20000000,0,1e-4;3e-4;1e-3,calibrate-low,5,0;1;2;3;4,,探索：L_SFT+alpha*||theta-theta0||^2；alpha由预实验校准
+X-anchor-calibrate-mid,X,exploratory,0.1,0.1,T_norm,200000000,6104,fresh,20000000,0,1e-4;3e-4;1e-3,calibrate-mid,5,0;1;2;3;4,,探索：L_SFT+alpha*||theta-theta0||^2；alpha由预实验校准
+X-anchor-calibrate-high,X,exploratory,0.1,0.1,T_norm,200000000,6104,fresh,20000000,0,1e-4;3e-4;1e-3,calibrate-high,5,0;1;2;3;4,,探索：L_SFT+alpha*||theta-theta0||^2；alpha由预实验校准
+R-repeat-0.01,R,optional,0.01,0.01,T_ext,800000000,24416,repeat,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,A-0.01-T_norm,重复数据臂(可选)：从 A-T_norm 续训 18312 步(=3 epoch)；对照是 A-*-T_norm，不是 T_ext
+R-repeat-0.1,R,optional,0.1,0.1,T_ext,800000000,24416,repeat,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,A-0.1-T_norm,重复数据臂(可选)：从 A-T_norm 续训 18312 步(=3 epoch)；对照是 A-*-T_norm，不是 T_ext
+R-repeat-1,R,optional,1,1,T_ext,800000000,24416,repeat,20000000,0.01,1e-4;3e-4;1e-3,,5,0;1;2;3;4,A-1-T_norm,重复数据臂(可选)：从 A-T_norm 续训 18312 步(=3 epoch)；对照是 A-*-T_norm，不是 T_ext
