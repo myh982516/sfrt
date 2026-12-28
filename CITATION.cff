@@ -9,6 +9,7 @@ authors:
     affiliation: "Independent researcher"
 license: [MIT, CC-BY-4.0]
 repository-code: "https://github.com/myh982516/sfrt"
+doi: "10.5281/zenodo.25720424"
 keywords:
   - weight decay
   - pretraining

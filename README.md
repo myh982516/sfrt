@@ -1,5 +1,7 @@
 # SFRT — a pre-registered 10M boundary study of weight-decay schedules and plasticity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720424.svg)](https://doi.org/10.5281/zenodo.25720424)
+
 **Version**: v1.0.2 (audit-revised) · 2026-12-28 · 10M study complete; 100M bridge in progress (no results yet).
 
 This package is a **pre-registered negative/boundary study** of how weight decay (WD) interacts with training

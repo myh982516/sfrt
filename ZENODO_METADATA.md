@@ -15,13 +15,13 @@
 - **Related identifiers**:
   - `https://github.com/myh982516/sfrt` (isSupplementTo)
   - arXiv:**PENDING** (isSupplementedBy)
-- **DOI placeholder**: `10.5281/zenodo.ZENODO_RECORD_ID` (fill after publish)
+- **DOI**: `10.5281/zenodo.25720424`
 - **Recommended files**
   - this package (zip) — docs, pre-registration, code, configs, small JSONs, audit
   - `results/`: g6_results.json, h7_primary.json, completeness.json, run lists, state.json (already inside)
   - optional large: `data/tok/*.bin` (≈1.7 GB), tokenizer `spm.model` (0.36 MB)
   - optional checkpoints: `runs/g1`+`runs/g2` ckpt (≈12.4 GB), or only 10 T_ext ckpts (≈1.2 GB)
   - optional: 100M bridge `runs100/` (when complete)
-- **Reservation**: use GitHub–Zenodo integration: release tag `v1.0.2` → Zenodo DOI; then add data as a separate
+- **Reservation**: use GitHub–Zenodo integration: release tag `v1.0.3` → Zenodo DOI; then add data as a separate
   version/record with the same DOI family.
 - **Access**: open access.
