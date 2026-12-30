@@ -1,8 +1,8 @@
 # Zenodo deposit metadata (draft)
 
-- **Upload type**: Software (for the GitHub release snapshot) + Dataset (for frozen artifacts)
+- **Upload type**: Publication / Preprint (`.zenodo.json` for the GitHub release snapshot) + optional Dataset record (for frozen large artifacts)
 - **Title**: SFRT — a pre-registered 10M boundary study of weight-decay schedules and plasticity
-- **Version**: 1.0.2 (audit-revised)
+- **Version**: 1.0.3 (v1.0.2 audit-revised content + Zenodo metadata)
 - **Publication date**: 2026-12-28
 - **Creators**: myh982516 (Independent researcher); no ORCID
 - **Description**: Pre-registered 10M boundary study (FineWeb 0.8B tokens, 80 tokens/parameter, 5 seeds) of
@@ -10,7 +10,7 @@
   not supported (0.29% effect vs 2% SESOI, direction opposite); replication family H2–H6 no robust support;
   independent audit included; 100M bridge designated and in progress. See `README.md`.
 - **Keywords**: weight decay; pretraining; plasticity; language models; pre-registration; negative result; replication
-- **License**: code MIT; docs/JSON CC-BY-4.0; data: following source dataset licences (do not upload raw corpora unless licences permit and attribution is given).
+- **License**: code MIT (`LICENSE`, also declared in `.zenodo.json` single-license field); docs/JSON CC-BY-4.0 (`LICENSE_DOCS`); data: following source dataset licences (do not upload raw corpora unless licences permit and attribution is given).
 - **Language**: English
 - **Related identifiers**:
   - `https://github.com/myh982516/sfrt` (isSupplementTo)

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720424.svg)](https://doi.org/10.5281/zenodo.25720424)
 
-**Version**: v1.0.2 (audit-revised) · 2026-12-28 · 10M study complete; 100M bridge in progress (no results yet).
+**Version**: v1.0.3 (content: v1.0.2 audit-revised) · 2026-12-28 · 10M study complete; 100M bridge in progress (no confirmatory results claimed here).
 
 This package is a **pre-registered negative/boundary study** of how weight decay (WD) interacts with training
 progress and post-training (SFT) WD. Model: 10M params, FineWeb 0.8B tokens (80 tok/param), 5 seeds. The
@@ -23,6 +23,7 @@ WD=1.0 — consistent with prior literature ("higher WD better; optimum may shif
 - `results/` — frozen analysis outputs (`g6_results.json`, `h7_primary.json`, `completeness.json`,
   `run_list.csv`, `sft_run_list.csv`, 100M run/SFT lists, `state.json`)
 - `audit/` — SFRT 1.0 Final Independent Audit report + recomputation scripts/JSONs
+- `requirements.txt` — Python dependencies for training, evaluation, and analysis scripts
 - `SHA256SUMS` — hashes of all files in this package
 
 ## Reproduce (outline)
@@ -37,17 +38,22 @@ Frozen artifacts (checkpoints 111 files ≈10.85 GB, tokenized data ≈1.7 GB) a
 available from the authors / Zenodo deposit (see `ZENODO_METADATA.md`).
 
 ## Get a DOI / cite
-See `CITATION.cff`. Zenodo DOI placeholder: `10.5281/zenodo.ZENODO_RECORD_ID` (to be filled after deposit).
+See `CITATION.cff`. Zenodo DOI: `10.5281/zenodo.25720424` (<https://doi.org/10.5281/zenodo.25720424>).
 Code license: MIT (`LICENSE`). Docs: CC-BY-4.0 (`LICENSE_DOCS`). Data: original sources' licenses; this package
 does not redistribute raw datasets.
 
 ## Notes
 - Pre-registration 2.6.1 was not modified after G1/G2; all post-hoc corrections are in `docs/AUDIT_RESPONSE_v1.0.1.md`
   and in v1.0.2 sections of the reports.
+- **Gradient-accumulation disclosure**: in the archived `code/train_lm.py` and `code/amd/train_lm_rocm.py`, microbatch
+  losses are summed over `--accum` microbatches before `clip_grad_norm_(..., 1.0)` rather than divided by `--accum`.
+  While AdamW is largely scale-invariant up to `eps`, this scales the effective mean-gradient clipping threshold to
+  `grad_clip / accum` (e.g., `0.5` for `accum=2`, `0.25` for `accum=4`). The archived loop is left unmodified to stay
+  faithful to the frozen 10M/100M runs.
 - The 100M bridge (100.68M params, same 0.8B tokens → 2→8 TPP, A-0.1 vs E, 5 seeds, MI300X bf16) is in progress;
   design and pre-registration are included (`docs/SCALE_DESIGN_100M.md`, `prereg/preregistration_100m.json`);
   no 100M results are claimed here.
 - Absolute local paths were sanitized to `<workspace>`/`<home>`; personal credentials/cookies are not included.
 
 ## Contact
-`myh982516` (GitHub) · 1591086207@qq.com · Affiliation: Independent researcher
+`myh982516` (GitHub) · Issues: <https://github.com/myh982516/sfrt/issues> · Affiliation: Independent researcher

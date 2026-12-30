@@ -1,0 +1,9 @@
+# Core dependencies for SFRT training, evaluation, data prep, and statistical analysis.
+# Install PyTorch matching your platform first:
+#   - CUDA (10M study, fp16 AMP): https://pytorch.org/get-started/locally/
+#   - ROCm (100M bridge on AMD MI300X/MI308X, bf16): PyTorch ROCm wheel
+torch>=2.2
+numpy>=1.24
+scipy>=1.11
+sentencepiece>=0.1.99
+pyarrow>=14.0

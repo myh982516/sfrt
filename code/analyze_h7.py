@@ -38,7 +38,8 @@ def main():
     e, a = [], []
     rows = []
     # seed0 A-0.1 T_ext E1 at lr* comes from the G1 calibration run (g1_calib=yes)
-    g1 = json.loads((ROOT / "runs" / "g1" / "state.json").read_text(encoding="utf-8"))
+    state_path = (ROOT / "runs" / "g1" / "state.json") if (ROOT / "runs" / "g1" / "state.json").exists() else (ROOT / "results" / "state.json")
+    g1 = json.loads(state_path.read_text(encoding="utf-8"))
     a_seed0 = g1["e1_calib"].get("e1_wd0.1_24415_0.0001")
     for s in SEEDS:
         ev = final_val(f"SE-E-ext-wd0-s{s}-lr0")

@@ -81,7 +81,8 @@ res = {}
 # ============================== A1: H7 ==============================
 E = [final_val(G3 / f"SE-E-ext-wd0-s{s}-lr0") for s in range(5)]
 A = [final_val(G1 / "e1_wd0.1_24415_0.0001")] + [final_val(G3 / f"S1-A-0.1-T_ext-s{s}-lr0") for s in range(1, 5)]
-state = json.loads((G1 / "state.json").read_text(encoding="utf-8"))
+state_path = (G1 / "state.json") if (G1 / "state.json").exists() else (ROOT / "results" / "state.json")
+state = json.loads(state_path.read_text(encoding="utf-8"))
 a0_state = state["e1_calib"].get("e1_wd0.1_24415_0.0001")
 d = np.array(E, float) - np.array(A, float)
 obs, p1, p2, perm = signflip(d, one_sided_left=True)
@@ -114,7 +115,8 @@ for s in range(5):
 res["A1_H7"]["E_init_matches_A_tnorm_ckpt"] = [init[s].endswith(Path(a_tnorm[s]).name) and (f"a_wd0.1_s{s}" in init[s]) for s in range(5)]
 
 # ============================== A2: H6 ==============================
-rows = list(csv.DictReader(open(ROOT / "sft_run_list.csv", encoding="utf-8")))
+sft_csv = (ROOT / "results" / "sft_run_list.csv") if (ROOT / "results" / "sft_run_list.csv").exists() else (ROOT / "sft_run_list.csv")
+rows = list(csv.DictReader(open(sft_csv, encoding="utf-8")))
 brows = [r for r in rows if r["channel"] == "B"]
 brows2 = [r for r in brows if r["phase"] == "H6"]
 cellsB = {}
@@ -314,7 +316,7 @@ res["A3_E2"] = {
 # ============================== A4: dynamics ==============================
 import torch  # noqa: E402
 import sys
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str((ROOT / "code") if (ROOT / "code").exists() else (ROOT / "scripts")))
 from train_lm import LM  # noqa: E402
 _DECAY_NAMES = [n for n, p in LM().named_parameters() if p.ndim >= 2]
 

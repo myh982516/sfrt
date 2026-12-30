@@ -21,7 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOK = ROOT / "data" / "tok"
-TRAIN = ROOT / "scripts" / "train_lm.py"
+TRAIN = Path(__file__).resolve().parent / "train_lm.py"
+RESULTS = (ROOT / "results") if (ROOT / "results").exists() else ROOT
 G1 = ROOT / "runs" / "g1"
 G2 = ROOT / "runs" / "g2"
 G3 = ROOT / "runs" / "g3"
@@ -88,7 +89,7 @@ def _adjust_resume(task) -> None:
 
 
 def build_run_tasks(channels, micro=64, accum=1):
-    rows = list(csv.DictReader(open(ROOT / "run_list.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(RESULTS / "run_list.csv", encoding="utf-8")))
     tasks = []
     for r in rows:
         ch = r["channel"]
@@ -140,7 +141,7 @@ def build_run_tasks(channels, micro=64, accum=1):
 
 
 def build_sft_tasks(sft_channels, include_exploratory=False, extra_csv=None, micro=64, accum=1):
-    rows = list(csv.DictReader(open(ROOT / "sft_run_list.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(RESULTS / "sft_run_list.csv", encoding="utf-8")))
     if extra_csv:
         rows += list(csv.DictReader(open(extra_csv, encoding="utf-8")))
     tasks = []

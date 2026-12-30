@@ -220,9 +220,10 @@ def flops(cfg: dict, sch: dict) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    here = Path(__file__).with_name("exp_matrix.csv")
-    ap.add_argument("--out", default=str(here))
-    ap.add_argument("--run-list-out", default=str(Path(__file__).with_name("run_list.csv")))
+    root = Path(__file__).resolve().parent.parent
+    out_dir = (root / "results") if (root / "results").exists() else Path(__file__).resolve().parent
+    ap.add_argument("--out", default=str(out_dir / "exp_matrix.csv"))
+    ap.add_argument("--run-list-out", default=str(out_dir / "run_list.csv"))
     args = ap.parse_args()
     cfg = DEFAULTS
     sch = schedule(cfg)

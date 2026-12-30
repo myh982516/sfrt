@@ -6,7 +6,8 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
 G1 = ROOT / "runs" / "g1"; G3 = ROOT / "runs" / "g3"; OUT = Path(__file__).resolve().parent
-state = json.loads((G1 / "state.json").read_text(encoding="utf-8"))
+state_path = (G1 / "state.json") if (G1 / "state.json").exists() else (ROOT / "results" / "state.json")
+state = json.loads(state_path.read_text(encoding="utf-8"))
 
 
 def lv(run):

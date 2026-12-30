@@ -17,7 +17,8 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+BASE = (ROOT / "results") if (ROOT / "results").exists() else Path(__file__).resolve().parent
 MATRIX = BASE / "exp_matrix.csv"
 OUT = BASE / "sft_run_list.csv"
 

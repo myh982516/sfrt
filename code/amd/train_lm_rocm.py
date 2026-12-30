@@ -1,11 +1,11 @@
-"""SFRT 2.5 (10M) language-model training script.
+"""SFRT language-model training script (ROCm/bf16 variant, configurable 10M/100M).
 
 Modes:
   schedule=wsd : warmup -> stable -> cosine (over --lr-norm-steps) -> constant lr-min (extended phase)
-  schedule=sft : warmup -> constant lr (for SFT calibration runs)
+  schedule=sft : warmup -> constant lr (for SFT runs)
 
-Single GPU, fp16 AMP + GradScaler, AdamW (decoupled WD), grad clip 1.0.
-Checkpoints: full state (model/opt/scaler/step/pos/rng) at save-at steps.
+Single GPU, bf16 autocast (GradScaler disabled), AdamW (decoupled WD), grad clip 1.0.
+Checkpoints: full state (model/opt/scaler/step/pos/rng) at --save-at / --save-every steps.
 """
 from __future__ import annotations
 
@@ -299,6 +299,11 @@ def main():
                 continue
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 _, loss = model(tx, ty)
+            # Disclosure: microbatch losses are summed over args.accum before
+            # clip_grad_norm_(..., args.grad_clip) rather than divided by args.accum,
+            # making the effective mean-gradient clip threshold grad_clip / accum
+            # (0.25 at accum=4; identical micro_seqs=16, accum=4 across 100M runs).
+            # Kept unchanged here to remain faithful to the archived/ongoing 100M runs.
             scaler.scale(loss).backward()
         scaler.unscale_(opt)
         gn = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)

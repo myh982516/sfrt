@@ -25,7 +25,8 @@ SESOI_E1 = 0.06420776965542793
 SESOI_E2 = 2005401.6
 B = 20_000_000.0
 TPP = 32768
-STATE = json.loads((G1 / "state.json").read_text(encoding="utf-8"))
+STATE_PATH = (G1 / "state.json") if (G1 / "state.json").exists() else (ROOT / "results" / "state.json")
+STATE = json.loads(STATE_PATH.read_text(encoding="utf-8"))
 
 
 def read_recs(p):
@@ -64,7 +65,8 @@ def parse_B(sc):
 
 
 def build():
-    rows = list(csv.DictReader(open(ROOT / "sft_run_list.csv", encoding="utf-8")))
+    sft_csv = (ROOT / "results" / "sft_run_list.csv") if (ROOT / "results" / "sft_run_list.csv").exists() else (ROOT / "sft_run_list.csv")
+    rows = list(csv.DictReader(open(sft_csv, encoding="utf-8")))
     data = {"A_e1": {}, "A_e2": {}, "E_e1": {}, "E_e2": {}, "H6": {}}
     for r in rows:
         ph, ch = r["phase"], r["channel"]

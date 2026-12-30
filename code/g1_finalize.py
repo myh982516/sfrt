@@ -7,13 +7,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 G1 = ROOT / "runs" / "g1"
-STATE = json.loads((G1 / "state.json").read_text(encoding="utf-8"))
+STATE_PATH = (G1 / "state.json") if (G1 / "state.json").exists() else (ROOT / "results" / "state.json")
+STATE = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+PREREG_DIR = (ROOT / "prereg") if (ROOT / "prereg").exists() else ROOT
 TOK = ROOT / "data" / "tok"
 STATS = json.loads((TOK / "stats.json").read_text(encoding="utf-8"))
 
 
 def main():
-    pre = json.loads((ROOT / "preregistration.json").read_text(encoding="utf-8"))
+    pre = json.loads((PREREG_DIR / "preregistration.json").read_text(encoding="utf-8"))
     st = STATE
     pg = pre["pending_g1"]
     pg["peak_lr"] = st["eta_peak"]
@@ -50,10 +52,10 @@ def main():
     }
     pre["meta"]["status"] = "frozen_after_G1"
     pre["meta"]["frozen_date"] = "2026-12-25"
-    (ROOT / "preregistration.json").write_text(json.dumps(pre, indent=2, ensure_ascii=False), encoding="utf-8")
-    sha = hashlib.sha256((ROOT / "preregistration.json").read_bytes()).hexdigest()
+    (PREREG_DIR / "preregistration.json").write_text(json.dumps(pre, indent=2, ensure_ascii=False), encoding="utf-8")
+    sha = hashlib.sha256((PREREG_DIR / "preregistration.json").read_bytes()).hexdigest()
     (G1 / "preregistration.sha256").write_text(sha + "  preregistration.json\n", encoding="utf-8")
-    (ROOT / "preregistration.sha256").write_text(sha + "  preregistration.json\n", encoding="utf-8")
+    (PREREG_DIR / "preregistration.sha256").write_text(sha + "  preregistration.json\n", encoding="utf-8")
     print("frozen preregistration sha256:", sha)
 
 

@@ -32,7 +32,7 @@ E1 = {}
 for wd in WDS:
     for s in range(5):
         E1[(wd, s)] = (finalval(f"S1-A-{wd:g}-T_ext-s{s}-lr0") if s else
-                        json.loads((G1 / "state.json").read_text(encoding="utf-8"))["e1_calib"][f"e1_wd{wd:g}_24415_0.0001"])
+                        json.loads(((G1 / "state.json") if (G1 / "state.json").exists() else (ROOT / "results" / "state.json")).read_text(encoding="utf-8"))["e1_calib"][f"e1_wd{wd:g}_24415_0.0001"])
 y = np.array([E1[(wd, s)] for wd in WDS for s in range(5)])
 x = np.log10(np.array([wd for wd in WDS for s in range(5)]))
 sd = np.array([s for wd in WDS for s in range(5)])

@@ -9,11 +9,11 @@
 4. 可选的 E2（tokens-to-target）与 V/E3。
 
 ## 2. 材料（我们提供）
-- 预注册：`preregistration.json`（2.6.1；sha `7c6a3ae80583256c5b88456c69ec5fd376e8c639f0d73d956fb17c20d092981f`）、`sfrt2.5.md`、`sfrt2.6.md`、`preregistration.sha256`。
-- 数据：`data/tok/*.bin` 或按 `data_spec.md` + `scripts/{download_data.ps1,tokenize_data.py,decontam.py,make_memory_probe.py}` 从公开源重建（SHA 见 `data/tok/stats.json`、`preregistration.json`）。
-- 代码：`scripts/train_lm.py`、`eval_lm.py`、`g6_analysis.py`、`analyze_h7.py`、`survival_analysis.py`、`make_matrix.py`、`run_g1.py`、`run_g2.py`。
-- 冻结：`runs/g1/checkpoints.sha256`、`runs/g3/FREEZE/*`、`runs/g3/completeness.json`。
-- 报告/审计：`FINAL_REPORT.md`（v1.0.2）、`G6_RESULTS.md`、`audit_final/FINAL_INDEPENDENT_AUDIT.md`、`AUDIT_RESPONSE_v1.0.1.md`。
+- 预注册：`prereg/preregistration.json`（2.6.1；sha `7c6a3ae80583256c5b88456c69ec5fd376e8c639f0d73d956fb17c20d092981f`）、`docs/sfrt2.5.md`、`docs/sfrt2.6.md`、`prereg/preregistration.sha256`。
+- 数据：`data/tok/*.bin` 或按 `docs/data_spec.md` + `code/{download_data.ps1,tokenize_data.py,decontam.py,make_memory_probe.py}` 从公开源重建（SHA 见 `data/tok/stats.json`、`prereg/preregistration.json`）。
+- 代码：`code/train_lm.py`、`code/eval_lm.py`、`code/g6_analysis.py`、`code/analyze_h7.py`、`code/survival_analysis.py`、`code/make_matrix.py`、`code/run_g1.py`、`code/run_g2.py`。
+- 冻结：`runs/g1/checkpoints.sha256`、`runs/g3/FREEZE/*`、`results/completeness.json`。
+- 报告/审计：`docs/FINAL_REPORT.md`（v1.0.2）、`docs/G6_RESULTS.md`、`audit/FINAL_INDEPENDENT_AUDIT.md`、`docs/AUDIT_RESPONSE_v1.0.1.md`。
 
 ## 3. 独立性标准
 - **不同团队**；**独立实现**（不直接调用我们的 `train_lm.py`/`g6_analysis.py`，可参考数据/配置）；
@@ -40,6 +40,6 @@
 
 ## 7. 申请方式
 - 联系人：myh982516
-- 邮箱：1591086207@qq.com
+- 联系渠道：GitHub Issues（<https://github.com/myh982516/sfrt/issues>）
 - 提交：一页 proposal（团队、算力、时间表、独立性声明）→ 我们发材料包 → 对方预注册 → 执行 → 独立报告。
 - 版本：2026-12-28 v0.1。

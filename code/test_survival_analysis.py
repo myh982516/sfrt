@@ -1,6 +1,6 @@
 """Unit tests for survival_analysis.py (B-5 G2 prerequisite).
 
-Run: python scripts/test_survival_analysis.py
+Run: python code/test_survival_analysis.py
 """
 from __future__ import annotations
 

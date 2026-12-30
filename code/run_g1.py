@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 G1 = ROOT / "runs" / "g1"
 G1.mkdir(parents=True, exist_ok=True)
 TOK = ROOT / "data" / "tok"
-TRAIN = ROOT / "scripts" / "train_lm.py"
+TRAIN = Path(__file__).resolve().parent / "train_lm.py"
 STATE = G1 / "state.json"
 WD_LIST = [0.01, 0.03, 0.1, 0.3, 1.0]
 SFT_LRS = [1e-4, 3e-4, 1e-3]

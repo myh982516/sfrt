@@ -290,6 +290,10 @@ def main():
                 continue
             with torch.amp.autocast("cuda", dtype=torch.float16):
                 _, loss = model(tx, ty)
+            # Disclosure: microbatch losses are summed over args.accum before
+            # clip_grad_norm_(..., args.grad_clip) rather than divided by args.accum,
+            # making the effective mean-gradient clip threshold grad_clip / accum.
+            # Kept unchanged here to remain faithful to the frozen 10M runs.
             scaler.scale(loss).backward()
         scaler.unscale_(opt)
         gn = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)

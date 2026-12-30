@@ -18,7 +18,8 @@ SEEDS = range(5)
 L_STAR = 3.1576595683638997
 B = 20_000_000.0
 TPP = 32768
-STATE = json.loads((G1 / "state.json").read_text(encoding="utf-8"))
+STATE_PATH = (G1 / "state.json") if (G1 / "state.json").exists() else (ROOT / "results" / "state.json")
+STATE = json.loads(STATE_PATH.read_text(encoding="utf-8"))
 
 
 def recs(p):

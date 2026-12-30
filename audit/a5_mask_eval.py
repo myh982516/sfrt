@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str((ROOT / "code") if (ROOT / "code").exists() else (ROOT / "scripts")))
 from train_lm import LM  # noqa: E402
 
 TOK = ROOT / "data" / "tok"

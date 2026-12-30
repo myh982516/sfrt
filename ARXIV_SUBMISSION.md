@@ -5,7 +5,7 @@
 - **Comments**: technical report; v1 covers the 10M study; v2 will add the 100M bridge.
 - **License**: CC-BY 4.0 (arXiv default choice)
 - **Status**: submit now (v1, 10M) or after the 100M bridge; first-time cs.LG submissions may require endorsement.
-- **Author**: `myh982516` (handle; arXiv requires a real author name — update before submission) · **Affiliation**: Independent researcher · **Email**: 1591086207@qq.com
+- **Author**: `myh982516` (handle; arXiv requires a real author name — update before submission) · **Affiliation**: Independent researcher · **Contact**: GitHub Issues (<https://github.com/myh982516/sfrt/issues>; fill real email before submission)
 - **Preprint version plan**: v1 = 10M (audit-revised v1.0.2); v2 = +100M bridge.
 
 ## Abstract
