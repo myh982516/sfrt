@@ -1,6 +1,6 @@
 {
   "title": "SFRT: a pre-registered 10M boundary study of weight-decay schedules and plasticity",
-  "description": "Pre-registered 10M boundary study (FineWeb 0.8B tokens, 80 tokens/param, 5 seeds) of weight-decay (WD) schedules across training progress and after SFT. Primary hypothesis (extension-phase WD timing) not supported (effect 0.29% vs 2% SESOI, direction opposite); replication family H2-H6 no robust support; independent audit (v1.0.2) and 100M bridge design included.",
+  "description": "Pre-registered 10M boundary study (FineWeb 0.8B tokens, 80 tokens/param, 5 seeds) of weight-decay (WD) schedules across training progress and after SFT. Primary hypothesis (extension-phase WD timing) not supported (effect 0.29% vs 2% SESOI, direction opposite); replication family H2-H6 no robust support; independent audit (v1.0.2), 100M bridge design/disclosures, and refreshed SHA256SUMS included. Code: MIT; Docs/JSON: CC-BY-4.0.",
   "creators": [
     {
       "name": "myh982516",
@@ -20,7 +20,6 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "version": "1.0.3",
   "language": "eng",
   "related_identifiers": [
     {

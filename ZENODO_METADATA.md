@@ -2,8 +2,8 @@
 
 - **Upload type**: Publication / Preprint (`.zenodo.json` for the GitHub release snapshot) + optional Dataset record (for frozen large artifacts)
 - **Title**: SFRT — a pre-registered 10M boundary study of weight-decay schedules and plasticity
-- **Version**: 1.0.3 (v1.0.2 audit-revised content + Zenodo metadata)
-- **Publication date**: 2026-12-28
+- **Version**: 1.0.4 (10M audit-revised content + 100M disclosure docs + refreshed SHA256SUMS)
+- **Publication date**: 2026-12-30
 - **Creators**: myh982516 (Independent researcher); no ORCID
 - **Description**: Pre-registered 10M boundary study (FineWeb 0.8B tokens, 80 tokens/parameter, 5 seeds) of
   weight-decay schedules across training progress and SFT. Primary hypothesis (extension-phase WD timing)
@@ -15,13 +15,13 @@
 - **Related identifiers**:
   - `https://github.com/myh982516/sfrt` (isSupplementTo)
   - arXiv:**PENDING** (isSupplementedBy)
-- **DOI**: `10.5281/zenodo.25788226`
+- **Concept DOI (always latest)**: `10.5281/zenodo.25720423`
+- **Version DOIs**: `v1.0.4` → `10.5281/zenodo.25788226`; `v1.0.3` → `10.5281/zenodo.25720424`
 - **Recommended files**
   - this package (zip) — docs, pre-registration, code, configs, small JSONs, audit
   - `results/`: g6_results.json, h7_primary.json, completeness.json, run lists, state.json (already inside)
   - optional large: `data/tok/*.bin` (≈1.7 GB), tokenizer `spm.model` (0.36 MB)
   - optional checkpoints: `runs/g1`+`runs/g2` ckpt (≈12.4 GB), or only 10 T_ext ckpts (≈1.2 GB)
   - optional: 100M bridge `runs100/` (when complete)
-- **Reservation**: use GitHub–Zenodo integration: release tag `v1.0.3` → Zenodo DOI; then add data as a separate
-  version/record with the same DOI family.
+- **Versioning**: GitHub–Zenodo integration mints a new version DOI on each release tag; `.zenodo.json` omits `version` so Zenodo uses the GitHub release tag automatically. Large datasets can be added as a separate record in the same family.
 - **Access**: open access.
