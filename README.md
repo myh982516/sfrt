@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720424.svg)](https://doi.org/10.5281/zenodo.25720424)
 
-**Version**: v1.0.3 (content: v1.0.2 audit-revised) · 2026-12-28 · 10M study complete; 100M bridge in progress (no confirmatory results claimed here).
+**Version**: v1.0.4 (content: v1.0.2 audit-revised) · 2026-12-30 · 10M study complete; 100M bridge in progress (no confirmatory results claimed here).
 
 This package is a **pre-registered negative/boundary study** of how weight decay (WD) interacts with training
 progress and post-training (SFT) WD. Model: 10M params, FineWeb 0.8B tokens (80 tok/param), 5 seeds. The
@@ -15,7 +15,7 @@ WD at T_norm (boundary optimum at WD=1.0) and that the extension benefit is larg
 WD=1.0 — consistent with prior literature ("higher WD better; optimum may shift"), i.e. replication, not a new law.
 
 ## Layout
-- `docs/` — reports (FINAL_REPORT v1.0.2, G6_RESULTS v1.0.2, H7_RESULT, audit, summaries, scale design for 100M)
+- `docs/` — reports (FINAL_REPORT v1.0.2, G6_RESULTS v1.0.2, H7_RESULT, audit, summaries, scale design for 100M; plus 100M addendum `PREREG_100M_ADDENDUM_2026-12-29.md`, `STUDY_DESIGN_FINAL_2026-12-30.md`, `CONCLUSIONS_CURRENT_2026-12-30.md`, `PROJECT_SUMMARY_FULL_2026-12-29.md`)
 - `prereg/` — `preregistration.json` (2.6.1, sha256 `7c6a3ae8…`, unchanged), `preregistration_100m.json` (v1.1, new)
 - `code/` — training/eval/analysis scripts (`train_lm.py`, `eval_lm.py`, `g6_analysis.py`, `analyze_h7.py`, …)
 - `code/amd/` — ROCm/bf16 MI300X variant (`train_lm_rocm.py`) used for the 100M bridge
@@ -45,7 +45,7 @@ does not redistribute raw datasets.
 ## Notes
 - Pre-registration 2.6.1 was not modified after G1/G2; all post-hoc corrections are in `docs/AUDIT_RESPONSE_v1.0.1.md`
   and in v1.0.2 sections of the reports.
-- **Gradient-accumulation disclosure**: in the archived `code/train_lm.py` and `code/amd/train_lm_rocm.py`, microbatch
+- **Gradient-accumulation disclosure** (also in `docs/SCALE_DESIGN_100M.md` §7): in the archived `code/train_lm.py` and `code/amd/train_lm_rocm.py`, microbatch
   losses are summed over `--accum` microbatches before `clip_grad_norm_(..., 1.0)` rather than divided by `--accum`.
   While AdamW is largely scale-invariant up to `eps`, this scales the effective mean-gradient clipping threshold to
   `grad_clip / accum` (e.g., `0.5` for `accum=2`, `0.25` for `accum=4`). The archived loop is left unmodified to stay

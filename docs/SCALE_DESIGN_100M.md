@@ -52,3 +52,26 @@ L=10, d=768, H=12, ff=3072, V=8192, tied embedding, RoPE, RMSNorm, SwiGLU, dropo
 5. **平台**：只用 MI300X 192GB；**不用 55G 卡**（等 192G 实例）。同 seed 的 A-0.1 与 E 必须同卡。
 6. 文件：本 md v1.1 + `preregistration_100m.json` + `run_list_100m.csv` + `analyze_h7_100m.py`。
 7. 主终点检验的会话统计量：Δ、SD（配对差）、t(df=4)、精确配对符号翻转（2^5=32）单侧（预注册 Δ<0）与双侧、配对 t 的 95% CI、bootstrap CI 作为次要、留一 seed。SESOI 在检验前由 seed0 A-0.1 T_ext 的 E1 冻结（2%）。
+
+
+## 7. v1.2 补记（2026-12-30）
+
+1. **梯度累积 / 裁剪口径披露**：归档代码中 microbatch loss 在 `--accum` 次上**求和**后再
+   `clip_grad_norm_(..., 1.0)`（不是除以 accum）。因此相对"平均梯度"的有效裁剪阈值为
+   `grad_clip / accum`：
+   - **10M**：micro 64 × accum 1 → 有效 1.0；
+   - **100M**：micro 16 × accum 4 → 有效 **0.25**（SFT 同）。
+   100M 的 5 个 seed 内部一致（都 0.25）；但 10M↔100M 的"配方等同性"因此有限，须在
+   limitations 中列为实现差异（与 seg 对齐：README Notes 的 Gradient-accumulation disclosure）。
+2. **平台分块（post-hoc 偏离披露，2026-12-29 23:15，写时 s0–s2 E1 已观测）**：
+   s0/s3/s4 = 192G AMD(bf16)；s1/s2 = 本机 2×2080Ti(fp16/CUDA)。
+   见 `docs/PREREG_100M_ADDENDUM_2026-12-29.md`。同 seed 的 A/E 同平台，配对 Δ 内平台效应抵消；
+   须报按平台分层描述统计；不得称"预注册平台分块"。
+3. **SESOI 冻结**：2% × seed0 A-0.1 T_ext E1@lr* = **0.0553823**；SFT lr* = 1e-4（1e-4 2.769114 /
+   3e-4 2.832746 / 1e-3 3.083342）；peak lr 复核（6104 步）：3e-4 3.3902 vs 6e-4 3.3615 → 维持 6e-4。
+4. **pre-SFT OOD 对照**（24415 ckpt，fp32 评 ood_code）：Δ_pre(s0/s1/s2)= +0.002087/+0.002554/+0.002258，
+   约 post-SFT Δ 的 30% → 归因 = 预训练 OOD 表征差异 + SFT 放大。
+5. **定位**：fixed-token / undertrained scale bridge（2→8 TPP；10M 80 TPP）——只问"H7 是否复现"，
+   不得外推 matched-TPP / 过训练区。
+6. 相关文档：`docs/STUDY_DESIGN_FINAL_2026-12-30.md`、`docs/CONCLUSIONS_CURRENT_2026-12-30.md`、
+   `docs/PROJECT_SUMMARY_FULL_2026-12-29.md`。
