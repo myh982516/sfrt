@@ -15,7 +15,7 @@
 - **Related identifiers**:
   - `https://github.com/myh982516/sfrt` (isSupplementTo)
   - arXiv:**PENDING** (isSupplementedBy)
-- **DOI**: `10.5281/zenodo.25720424`
+- **DOI**: `10.5281/zenodo.25788226`
 - **Recommended files**
   - this package (zip) — docs, pre-registration, code, configs, small JSONs, audit
   - `results/`: g6_results.json, h7_primary.json, completeness.json, run lists, state.json (already inside)

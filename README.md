@@ -1,6 +1,6 @@
 # SFRT — a pre-registered 10M boundary study of weight-decay schedules and plasticity
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720424.svg)](https://doi.org/10.5281/zenodo.25720424)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25788226.svg)](https://doi.org/10.5281/zenodo.25788226)
 
 **Version**: v1.0.4 (content: v1.0.2 audit-revised) · 2026-12-30 · 10M study complete; 100M bridge in progress (no confirmatory results claimed here).
 
@@ -38,7 +38,7 @@ Frozen artifacts (checkpoints 111 files ≈10.85 GB, tokenized data ≈1.7 GB) a
 available from the authors / Zenodo deposit (see `ZENODO_METADATA.md`).
 
 ## Get a DOI / cite
-See `CITATION.cff`. Zenodo DOI: `10.5281/zenodo.25720424` (<https://doi.org/10.5281/zenodo.25720424>).
+See `CITATION.cff`. Zenodo DOI: `10.5281/zenodo.25788226` (<https://doi.org/10.5281/zenodo.25788226>).
 Code license: MIT (`LICENSE`). Docs: CC-BY-4.0 (`LICENSE_DOCS`). Data: original sources' licenses; this package
 does not redistribute raw datasets.
 
