@@ -2,8 +2,8 @@
 
 - **Upload type**: Publication / Preprint (`.zenodo.json` for the GitHub release snapshot) + optional Dataset record (for frozen large artifacts)
 - **Title**: SFRT — a pre-registered 10M boundary study of weight-decay schedules and plasticity
-- **Version**: 1.0.4 (10M audit-revised content + 100M disclosure docs + refreshed SHA256SUMS)
-- **Publication date**: 2026-12-30
+- **Version**: 1.1.0 (Study 1 10M+100M complete + Study 2 norm–LR scaling & 100M validation)
+- **Publication date**: 2027-01-01
 - **Creators**: myh982516 (Independent researcher); no ORCID
 - **Description**: Pre-registered 10M boundary study (FineWeb 0.8B tokens, 80 tokens/parameter, 5 seeds) of
   weight-decay schedules across training progress and SFT. Primary hypothesis (extension-phase WD timing)

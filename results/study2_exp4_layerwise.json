@@ -1,0 +1,40 @@
+{
+  "by_wd": {
+    "0.01": {
+      "fixed_1e4": 3.2127688748088827,
+      "layerwise_norm_scaled": 3.197785236275009,
+      "oracle_grid_min": 3.197754735639538,
+      "mean_regret_lw": 3.0500635470787075e-05
+    },
+    "0.03": {
+      "fixed_1e4": 3.2039864716507624,
+      "layerwise_norm_scaled": 3.189695631923083,
+      "oracle_grid_min": 3.190639495532135,
+      "mean_regret_lw": -0.0009438636090520092
+    },
+    "0.1": {
+      "fixed_1e4": 3.1801515421248894,
+      "layerwise_norm_scaled": 3.1711562177902137,
+      "oracle_grid_min": 3.1722797029127765,
+      "mean_regret_lw": -0.0011234851225628618
+    },
+    "0.3": {
+      "fixed_1e4": 3.130446724646041,
+      "layerwise_norm_scaled": 3.1308336872276783,
+      "oracle_grid_min": 3.130446724646041,
+      "mean_regret_lw": 0.0003869625816377287
+    },
+    "1.0": {
+      "fixed_1e4": 3.131021010287109,
+      "layerwise_norm_scaled": 3.1111202297975686,
+      "oracle_grid_min": 3.113739333960985,
+      "mean_regret_lw": -0.002619104163417241
+    }
+  },
+  "mean_regret_fixed_1e4": 0.010702926165241529,
+  "mean_regret_layerwise": -0.0008537979355847192,
+  "max_regret_layerwise": 0.002478518537736285,
+  "reduction_vs_fixed_1e4_pct": 107.97723839633207,
+  "paired_t": -6.866917836971213,
+  "paired_p": 4.213121453036723e-07
+}

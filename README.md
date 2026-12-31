@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720423.svg)](https://doi.org/10.5281/zenodo.25720423)
 
-**Version**: v1.0.4 (content: v1.0.2 audit-revised) · 2026-12-30 · 10M study complete; 100M bridge in progress (no confirmatory results claimed here).
+**Version**: v1.1.0 · 2027-01-01 · **Study 1 complete** (10M + 100M 5-seed bridge, both refuting H7) + **Study 2 complete** (10M exploratory norm–LR scaling & per-layer SFT + 100M pre-registered cross-scale validation).
 
 This package is a **pre-registered negative/boundary study** of how weight decay (WD) interacts with training
 progress and post-training (SFT) WD. Model: 10M params, FineWeb 0.8B tokens (80 tok/param), 5 seeds. The
@@ -14,14 +14,19 @@ H2–H6 (replication family) showed no robust support. The only robust signal is
 WD at T_norm (boundary optimum at WD=1.0) and that the extension benefit is largest at WD=0.3 / smallest at
 WD=1.0 — consistent with prior literature ("higher WD better; optimum may shift"), i.e. replication, not a new law.
 
+## Summary of Results (v1.1.0)
+- **Study 1 (10M + 100M H7)**: Both the 10M primary study (`Δ=+0.0094`, 5/5 seeds worse, `p=1.00`, 0.29% ≪ 2% SESOI) and the 100M 5-seed fixed-token bridge (`Δ=+0.0080`, 5/5 seeds worse, `p=1.00`, 0.29% ≪ 2% SESOI) **refute** the pre-registered H7 prediction.
+- **Study 2 (Weight-Norm–SFT LR Scaling & Per-Layer Adaptive SFT)**:
+  - **10M (post-hoc exploratory, 483 SFT runs)**: Optimal SFT LR scales strongly with checkpoint weight norm (`R²=0.935–0.995` across `ood_code` & `WikiText-103`, `T_norm` & `T_ext`), cutting LOSO regret by **80%–93%**. Per-layer norm-scaled SFT cuts mean regret by **108.0%** (`-0.00085` vs 6-point discrete oracle, `p=4.2e-7`).
+  - **100M pre-registered cross-scale validation (`prereg/preregistration_study2.json`, 2 TPP)**: **S2-H1 passed** (`lr*` strictly monotonic `1.68e-4 > 1.61e-4 > 1.08e-4`, log-log slope `0.417`), **S2-H3 passed** (anisotropic contraction `proj 3.30× > qkv 2.65×`, `RMSNorm γ` expands `0.862×`), while **S2-H2 failed** because linear exponent `1.0` over-scales at 2 TPP where the actual exponent is `0.417`.
+
 ## Layout
-- `docs/` — reports (FINAL_REPORT v1.0.2, G6_RESULTS v1.0.2, H7_RESULT, audit, summaries, scale design for 100M; plus 100M addendum `PREREG_100M_ADDENDUM_2026-12-29.md`, `STUDY_DESIGN_FINAL_2026-12-30.md`, `CONCLUSIONS_CURRENT_2026-12-30.md`, `PROJECT_SUMMARY_FULL_2026-12-29.md`)
-- `prereg/` — `preregistration.json` (2.6.1, sha256 `7c6a3ae8…`, unchanged), `preregistration_100m.json` (v1.1, new)
-- `code/` — training/eval/analysis scripts (`train_lm.py`, `eval_lm.py`, `g6_analysis.py`, `analyze_h7.py`, …)
-- `code/amd/` — ROCm/bf16 MI300X variant (`train_lm_rocm.py`) used for the 100M bridge
+- `docs/` — reports (`CONCLUSIONS_FINAL_2026-12-31.md`, `FINAL_REPORT.md` v1.0.2, `H7_100M_RESULT_2026-12-30.md`, `E1C_RESCALE_RESULT_2026-12-31.md`, `STUDY2_FINAL_REPORT_2026-12-31.md`, `PREREG_100M_ADDENDUM_2026-12-29.md`, …)
+- `prereg/` — `preregistration.json` (10M 2.6.1, unchanged), `preregistration_100m.json` (100M v1.1), `preregistration_study2.json` (Study 2 100M v1.0, sha256 `3d3ab14e…`)
+- `code/` — training/eval/analysis scripts + Study 2 sweeps & `train_lm_layerwise.py`
+- `code/amd/` — ROCm/bf16 MI300X/MI308X variants (`train_lm_rocm.py`, `train_lm_rocm_study2.py`, `run_100m_study2_mi308x.py`)
 - `configs/` — `pilot_10m.yaml`
-- `results/` — frozen analysis outputs (`g6_results.json`, `h7_primary.json`, `completeness.json`,
-  `run_list.csv`, `sft_run_list.csv`, 100M run/SFT lists, `state.json`)
+- `results/` — frozen Study 1 & Study 2 JSONs/CSVs (`h7_primary.json`, `h7_100m.json`, `study2_results.json`, `study2_unified_audit.json`, `study2_100m_results.json`, …)
 - `audit/` — SFRT 1.0 Final Independent Audit report + recomputation scripts/JSONs
 - `requirements.txt` — Python dependencies for training, evaluation, and analysis scripts
 - `SHA256SUMS` — hashes of all files in this package
@@ -50,9 +55,7 @@ does not redistribute raw datasets.
   While AdamW is largely scale-invariant up to `eps`, this scales the effective mean-gradient clipping threshold to
   `grad_clip / accum` (e.g., `0.5` for `accum=2`, `0.25` for `accum=4`). The archived loop is left unmodified to stay
   faithful to the frozen 10M/100M runs.
-- The 100M bridge (100.68M params, same 0.8B tokens → 2→8 TPP, A-0.1 vs E, 5 seeds, MI300X bf16) is in progress;
-  design and pre-registration are included (`docs/SCALE_DESIGN_100M.md`, `prereg/preregistration_100m.json`);
-  no 100M results are claimed here.
+- The 100M Study 1 bridge (5/5 seeds) and Study 2 cross-scale validation are both complete (`docs/CONCLUSIONS_FINAL_2026-12-31.md`).
 - Absolute local paths were sanitized to `<workspace>`/`<home>`; personal credentials/cookies are not included.
 
 ## Contact

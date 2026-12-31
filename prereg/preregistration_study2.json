@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "study": "SFRT Study 2 (100M Cross-Scale Validation of Weight-Norm SFT LR Scaling & Per-Layer Adaptive SFT)",
+    "version": "1.0",
+    "date": "2026-12-31",
+    "status": "frozen_before_100M_WD_sweep_runs",
+    "note": "New independent pre-registration for Study 2 (100M cross-scale validation). Does not modify Study 1 preregistration.json (2.6.1) or preregistration_100m.json (v1.1)."
+  },
+  "model": {
+    "arch": "L=10,d=768,H=12,ff=3072,V=8192,tied_emb,RoPE,RMSNorm,SwiGLU,dropout=0,seq=512",
+    "nparams": 100679424,
+    "dtype": "bf16",
+    "hardware": "MI308X 192GB (ROCm), single GPU"
+  },
+  "pretraining": {
+    "data": "pretrain.bin (FineWeb, same 800M token file as Study 1)",
+    "steps": 6104,
+    "tokens": 200015872,
+    "tpp": 2.0,
+    "schedule": "WSD (warmup 2%, cos 10% to step 6104, peak_lr=6e-4, min_lr=6e-5)",
+    "batch_tokens": 32768,
+    "micro_seqs": 16,
+    "accum": 4,
+    "seed": 0,
+    "wd_levels": [0.01, 0.1, 1.0],
+    "reuse_note": "WD=0.1 reuses existing frozen A-0.1-s0/ckpt_6104.pt; WD=0.01 and WD=1.0 are trained fresh with identical seed=0 and schedule."
+  },
+  "sft_protocol": {
+    "data": "sft.bin",
+    "val": "ood_code.bin (331,486 tokens)",
+    "steps": 611,
+    "batch_tokens": 32768,
+    "micro_seqs": 16,
+    "accum": 4,
+    "post_wd": 0.01,
+    "wrap": true,
+    "seed": 0,
+    "lr_grid": [3e-05, 5.5e-05, 0.0001, 0.00017, 0.0003]
+  },
+  "hypotheses": {
+    "S2_H1_monotonic_scaling": {
+      "prediction": "Fitted optimal SFT learning rate lr* increases strictly monotonically with checkpoint weight norm across WD={1.0, 0.1, 0.01}: lr*(0.01) > lr*(0.1) > lr*(1.0), with positive log-log slope.",
+      "metric": "Continuous quadratic-fit lr* on the 5-point log-uniform LR grid."
+    },
+    "S2_H2_per_layer_regret_reduction": {
+      "prediction": "Per-layer Norm-Scaled SFT (lr_l = ref_lr * ||W_l||_F / ||W_{l,ref}||_F, calibrated strictly on WD=0.1 alone with zero tuning on WD=0.01 and WD=1.0) reduces mean regret on held-out WD={0.01, 1.0} by >=50% relative to fixed global lr = ref_lr.",
+      "secondary": "Compare Per-layer Norm-Scaled SFT vs Global total_norm-Scaled SFT vs 5-point grid oracle."
+    },
+    "S2_H3_anisotropic_contraction": {
+      "prediction": "Replicates 10M anisotropic layer contraction at 100M: WD=0.01/WD=1.0 Frobenius norm ratio is larger for attention output projection (proj) than for qkv, while 1D RMSNorm gamma expands (ratio < 1.0)."
+    }
+  },
+  "limitations": [
+    "Single seed (seed=0) rapid cross-scale validation within one 4h MI308X window; multi-seed extension (s1-s4) can be added if S2-H1/H2 replicate.",
+    "T_norm = 6104 steps (2 TPP, undertrained regime), chosen to validate norm-LR geometry at 10x parameter scale within budget.",
+    "Gradient accumulation uses the same archived sum-before-clip loop (accum=4, effective grad_clip=0.25) as Study 1 100M for exact consistency."
+  ]
+}
