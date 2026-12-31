@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720423.svg)](https://doi.org/10.5281/zenodo.25720423)
 
-**Version**: v1.1.0 · 2027-01-01 · **Study 1 complete** (10M + 100M 5-seed bridge, both refuting H7) + **Study 2 complete** (10M exploratory norm–LR scaling & per-layer SFT + 100M pre-registered cross-scale validation).
+**Version**: v1.2.0 · 2027-01-01 · **Study 1 complete** (10M + 100M H7 refuted) + **Study 2 complete** (10M norm–LR scaling & 100M pre-registered validation) + **Study 3** (reference-free, cross-stage self-calibrated per-layer SFT: `code/self_cal_sft.py`).
 
 This package is a **pre-registered negative/boundary study** of how weight decay (WD) interacts with training
 progress and post-training (SFT) WD. Model: 10M params, FineWeb 0.8B tokens (80 tok/param), 5 seeds. The
@@ -19,6 +19,14 @@ WD=1.0 — consistent with prior literature ("higher WD better; optimum may shif
 - **Study 2 (Weight-Norm–SFT LR Scaling & Per-Layer Adaptive SFT)**:
   - **10M (post-hoc exploratory, 483 SFT runs)**: Optimal SFT LR scales strongly with checkpoint weight norm (`R²=0.935–0.995` across `ood_code` & `WikiText-103`, `T_norm` & `T_ext`), cutting LOSO regret by **80%–93%**. Per-layer norm-scaled SFT cuts mean regret by **108.0%** (`-0.00085` vs 6-point discrete oracle, `p=4.2e-7`).
   - **100M pre-registered cross-scale validation (`prereg/preregistration_study2.json`, 2 TPP)**: **S2-H1 passed** (`lr*` strictly monotonic `1.68e-4 > 1.61e-4 > 1.08e-4`, log-log slope `0.417`), **S2-H3 passed** (anisotropic contraction `proj 3.30× > qkv 2.65×`, `RMSNorm γ` expands `0.862×`), while **S2-H2 failed** because linear exponent `1.0` over-scales at 2 TPP where the actual exponent is `0.417`.
+- **Study 3 (Reference-Free Self-Calibrated Per-Layer SFT, `code/self_cal_sft.py`)**: Uses a single 1-batch fp32 gradient-norm probe (`G_0`) and per-layer dimensionless `rms(W_l) / rms_geo(W)` with **zero external reference checkpoints**. Across 40 out-of-sample 10M checkpoints (`T_norm` + `T_ext`), mean regret drops by **92.65%** (`p=1.08e-8`); across 100M (`WD=0.01/0.1/1.0` & `2→8 TPP`), mean regret is **`-0.000035`** (matching/beating the 5-point grid oracle). See `docs/STUDY3_SELFCAL_REPORT_2027-01-01.md`.
+
+### Drop-in Usage (`code/self_cal_sft.py`)
+```python
+from code.self_cal_sft import build_self_calibrated_adamw
+opt, base_lr, probe_stats = build_self_calibrated_adamw(model, sample_tx, sample_ty, alpha=0.80, wd=0.01)
+# In training loop: for g in opt.param_groups: g["lr"] = current_sched_lr * g.get("lr_scale", 1.0)
+```
 
 ## Layout
 - `docs/` — reports (`CONCLUSIONS_FINAL_2026-12-31.md`, `FINAL_REPORT.md` v1.0.2, `H7_100M_RESULT_2026-12-30.md`, `E1C_RESCALE_RESULT_2026-12-31.md`, `STUDY2_FINAL_REPORT_2026-12-31.md`, `PREREG_100M_ADDENDUM_2026-12-29.md`, …)
