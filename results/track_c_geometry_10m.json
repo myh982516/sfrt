@@ -1,0 +1,815 @@
+{
+  "probe": "val.bin 8x512 (4096 tokens), fp32 SVD, ReDo dormant tau=0.1",
+  "by_cell": {
+    "T_norm_WD0.01": {
+      "eff_rank_resid_mean": 254.41022338867188,
+      "eff_rank_resid_sd": 0.7193376919815373,
+      "eff_rank_emb_mean": 253.67740783691406,
+      "feature_norm_mean": 32.85889739990235,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 253.82557678222656,
+          "eff_rank_emb": 259.04791259765625,
+          "feature_norm": 32.95105743408203,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 255.08551025390625,
+          "eff_rank_emb": 252.23439025878906,
+          "feature_norm": 32.88324737548828,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 254.8198699951172,
+          "eff_rank_emb": 254.2359619140625,
+          "feature_norm": 32.78534698486328,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 254.85972595214844,
+          "eff_rank_emb": 251.20059204101562,
+          "feature_norm": 32.757286071777344,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 253.46043395996094,
+          "eff_rank_emb": 251.66818237304688,
+          "feature_norm": 32.91754913330078,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_norm_WD0.03": {
+      "eff_rank_resid_mean": 255.04458312988282,
+      "eff_rank_resid_sd": 0.8593980075861193,
+      "eff_rank_emb_mean": 253.6330139160156,
+      "feature_norm_mean": 33.60970001220703,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 254.50682067871094,
+          "eff_rank_emb": 258.19146728515625,
+          "feature_norm": 33.69621658325195,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 255.77146911621094,
+          "eff_rank_emb": 253.2049560546875,
+          "feature_norm": 33.597633361816406,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 255.6898956298828,
+          "eff_rank_emb": 253.2637481689453,
+          "feature_norm": 33.54436492919922,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 255.45565795898438,
+          "eff_rank_emb": 250.42608642578125,
+          "feature_norm": 33.52593994140625,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 253.799072265625,
+          "eff_rank_emb": 253.0788116455078,
+          "feature_norm": 33.68434524536133,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_norm_WD0.1": {
+      "eff_rank_resid_mean": 257.0371337890625,
+      "eff_rank_resid_sd": 0.5440579317473258,
+      "eff_rank_emb_mean": 252.57740478515626,
+      "feature_norm_mean": 36.298126220703125,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 256.68389892578125,
+          "eff_rank_emb": 256.9686279296875,
+          "feature_norm": 36.382686614990234,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 257.6351013183594,
+          "eff_rank_emb": 252.02447509765625,
+          "feature_norm": 36.330142974853516,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 257.1502990722656,
+          "eff_rank_emb": 252.73500061035156,
+          "feature_norm": 36.24198913574219,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 257.4171142578125,
+          "eff_rank_emb": 250.53250122070312,
+          "feature_norm": 36.20615768432617,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 256.29925537109375,
+          "eff_rank_emb": 250.6264190673828,
+          "feature_norm": 36.329654693603516,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_norm_WD0.3": {
+      "eff_rank_resid_mean": 260.00774536132815,
+      "eff_rank_resid_sd": 0.5891807874857592,
+      "eff_rank_emb_mean": 253.8166076660156,
+      "feature_norm_mean": 43.45241775512695,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 259.5174865722656,
+          "eff_rank_emb": 256.6590576171875,
+          "feature_norm": 43.58140563964844,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.4417724609375,
+          "eff_rank_emb": 253.60043334960938,
+          "feature_norm": 43.452171325683594,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 259.6198425292969,
+          "eff_rank_emb": 253.5039520263672,
+          "feature_norm": 43.45319366455078,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.825927734375,
+          "eff_rank_emb": 251.92295837402344,
+          "feature_norm": 43.31982421875,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 259.6336975097656,
+          "eff_rank_emb": 253.39663696289062,
+          "feature_norm": 43.45549392700195,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_norm_WD1": {
+      "eff_rank_resid_mean": 260.64043579101565,
+      "eff_rank_resid_sd": 0.17677685650825894,
+      "eff_rank_emb_mean": 257.85462646484376,
+      "feature_norm_mean": 60.01869430541992,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 260.705322265625,
+          "eff_rank_emb": 260.3495178222656,
+          "feature_norm": 60.07398986816406,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.7254638671875,
+          "eff_rank_emb": 259.26922607421875,
+          "feature_norm": 59.9456787109375,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.66156005859375,
+          "eff_rank_emb": 254.973388671875,
+          "feature_norm": 60.050437927246094,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.3330078125,
+          "eff_rank_emb": 257.4784851074219,
+          "feature_norm": 59.981197357177734,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.7768249511719,
+          "eff_rank_emb": 257.2025146484375,
+          "feature_norm": 60.04216766357422,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_ext_WD0.01": {
+      "eff_rank_resid_mean": 250.1130401611328,
+      "eff_rank_resid_sd": 0.6114800049903878,
+      "eff_rank_emb_mean": 249.25151977539062,
+      "feature_norm_mean": 38.23077621459961,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 249.36842346191406,
+          "eff_rank_emb": 254.6708221435547,
+          "feature_norm": 38.42103576660156,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 250.78195190429688,
+          "eff_rank_emb": 247.3077392578125,
+          "feature_norm": 38.309608459472656,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 250.4540252685547,
+          "eff_rank_emb": 248.88232421875,
+          "feature_norm": 38.143798828125,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 250.3940887451172,
+          "eff_rank_emb": 246.50608825683594,
+          "feature_norm": 38.042877197265625,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 249.56671142578125,
+          "eff_rank_emb": 248.890625,
+          "feature_norm": 38.2365608215332,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_ext_WD0.03": {
+      "eff_rank_resid_mean": 250.7844970703125,
+      "eff_rank_resid_sd": 0.7312204537850453,
+      "eff_rank_emb_mean": 249.40354614257814,
+      "feature_norm_mean": 39.42338562011719,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 250.3598175048828,
+          "eff_rank_emb": 253.79556274414062,
+          "feature_norm": 39.59208679199219,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 250.66346740722656,
+          "eff_rank_emb": 248.1422882080078,
+          "feature_norm": 39.45509338378906,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 251.5335693359375,
+          "eff_rank_emb": 247.9756317138672,
+          "feature_norm": 39.33427429199219,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 251.50802612304688,
+          "eff_rank_emb": 247.29571533203125,
+          "feature_norm": 39.24843978881836,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 249.85760498046875,
+          "eff_rank_emb": 249.80853271484375,
+          "feature_norm": 39.48703384399414,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_ext_WD0.1": {
+      "eff_rank_resid_mean": 254.35842895507812,
+      "eff_rank_resid_sd": 0.5915391366846587,
+      "eff_rank_emb_mean": 248.79345092773437,
+      "feature_norm_mean": 43.64575958251953,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 254.20989990234375,
+          "eff_rank_emb": 252.7989959716797,
+          "feature_norm": 43.85418701171875,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 254.92645263671875,
+          "eff_rank_emb": 247.24359130859375,
+          "feature_norm": 43.69275665283203,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 254.19390869140625,
+          "eff_rank_emb": 249.31277465820312,
+          "feature_norm": 43.614349365234375,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 254.93641662597656,
+          "eff_rank_emb": 246.41043090820312,
+          "feature_norm": 43.44524383544922,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 253.5254669189453,
+          "eff_rank_emb": 248.2014617919922,
+          "feature_norm": 43.62226104736328,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_ext_WD0.3": {
+      "eff_rank_resid_mean": 259.6624389648438,
+      "eff_rank_resid_sd": 0.77301458376377,
+      "eff_rank_emb_mean": 250.53123779296874,
+      "feature_norm_mean": 54.42162551879883,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 259.00616455078125,
+          "eff_rank_emb": 253.30409240722656,
+          "feature_norm": 54.65951156616211,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.7770690917969,
+          "eff_rank_emb": 249.0245361328125,
+          "feature_norm": 54.427886962890625,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 259.03668212890625,
+          "eff_rank_emb": 250.68043518066406,
+          "feature_norm": 54.41876220703125,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 260.14080810546875,
+          "eff_rank_emb": 248.31568908691406,
+          "feature_norm": 54.18646240234375,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 259.3514709472656,
+          "eff_rank_emb": 251.33143615722656,
+          "feature_norm": 54.415504455566406,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "T_ext_WD1": {
+      "eff_rank_resid_mean": 263.490283203125,
+      "eff_rank_resid_sd": 0.22719936697812265,
+      "eff_rank_emb_mean": 250.24685668945312,
+      "feature_norm_mean": 76.123583984375,
+      "dormant_frac_mean": 0.0,
+      "dormant_frac_sd": 0.0,
+      "per_seed": [
+        {
+          "eff_rank_resid": 263.6365966796875,
+          "eff_rank_emb": 251.07101440429688,
+          "feature_norm": 76.26426696777344,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 263.4414367675781,
+          "eff_rank_emb": 248.67010498046875,
+          "feature_norm": 76.12405395507812,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 263.78118896484375,
+          "eff_rank_emb": 252.76307678222656,
+          "feature_norm": 76.07093811035156,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 263.4024963378906,
+          "eff_rank_emb": 248.07247924804688,
+          "feature_norm": 76.04597473144531,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "eff_rank_resid": 263.189697265625,
+          "eff_rank_emb": 250.65760803222656,
+          "feature_norm": 76.11268615722656,
+          "dormant_frac_overall": 0.0,
+          "dormant_frac_by_layer": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  },
+  "E_vs_A01_T_ext": {
+    "E_eff_rank_resid_mean": 251.93918151855468,
+    "A_eff_rank_resid_mean": 254.35842895507812,
+    "diff_er_mean": -2.4192474365234373,
+    "diff_er_p": 4.7647984968874004e-08,
+    "E_dormant_mean": 0.0,
+    "A_dormant_mean": 0.0,
+    "diff_dormant_mean": 0.0,
+    "diff_dormant_p": NaN
+  }
+}

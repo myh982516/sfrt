@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25720423.svg)](https://doi.org/10.5281/zenodo.25720423)
 
-**Version**: v1.2.0 · 2027-01-01 · **Study 1 complete** (10M + 100M H7 refuted) + **Study 2 complete** (10M norm–LR scaling & 100M pre-registered validation) + **Study 3** (reference-free, cross-stage self-calibrated per-layer SFT: `code/self_cal_sft.py`).
+**Version**: v1.3.0 · 2027-01-02 · **Study 1 complete** (10M + 100M H7 refuted) + **Study 2 complete** (10M norm–LR scaling & 100M pre-registered validation) + **Study 3 & Deep Research (Tracks A/B/C)** (1-batch $G_0$ zero-tuning SFT, cross-task zero-shot transfer `-122.2%`, and mechanistic effective-rank closure).
 
 This package is a **pre-registered negative/boundary study** of how weight decay (WD) interacts with training
 progress and post-training (SFT) WD. Model: 10M params, FineWeb 0.8B tokens (80 tok/param), 5 seeds. The
@@ -14,12 +14,27 @@ H2–H6 (replication family) showed no robust support. The only robust signal is
 WD at T_norm (boundary optimum at WD=1.0) and that the extension benefit is largest at WD=0.3 / smallest at
 WD=1.0 — consistent with prior literature ("higher WD better; optimum may shift"), i.e. replication, not a new law.
 
-## Summary of Results (v1.1.0)
-- **Study 1 (10M + 100M H7)**: Both the 10M primary study (`Δ=+0.0094`, 5/5 seeds worse, `p=1.00`, 0.29% ≪ 2% SESOI) and the 100M 5-seed fixed-token bridge (`Δ=+0.0080`, 5/5 seeds worse, `p=1.00`, 0.29% ≪ 2% SESOI) **refute** the pre-registered H7 prediction.
+## Summary of Results (v1.3.0)
+- **Study 1 (10M + 100M Pre-Registered H7)**: Both the 10M primary study (`Δ=+0.0094`, 5/5 seeds worse, `p=1.00`, 0.29% ≪ 2% SESOI) and the 100M 5-seed fixed-token bridge (`Δ=+0.0080`, 5/5 seeds worse, `p=1.00`, 0.29% ≪ 2% SESOI) **refute** the pre-registered H7 prediction.
 - **Study 2 (Weight-Norm–SFT LR Scaling & Per-Layer Adaptive SFT)**:
-  - **10M (post-hoc exploratory, 483 SFT runs)**: Optimal SFT LR scales strongly with checkpoint weight norm (`R²=0.935–0.995` across `ood_code` & `WikiText-103`, `T_norm` & `T_ext`), cutting LOSO regret by **80%–93%**. Per-layer norm-scaled SFT cuts mean regret by **108.0%** (`-0.00085` vs 6-point discrete oracle, `p=4.2e-7`).
-  - **100M pre-registered cross-scale validation (`prereg/preregistration_study2.json`, 2 TPP)**: **S2-H1 passed** (`lr*` strictly monotonic `1.68e-4 > 1.61e-4 > 1.08e-4`, log-log slope `0.417`), **S2-H3 passed** (anisotropic contraction `proj 3.30× > qkv 2.65×`, `RMSNorm γ` expands `0.862×`), while **S2-H2 failed** because linear exponent `1.0` over-scales at 2 TPP where the actual exponent is `0.417`.
-- **Study 3 (Reference-Free Self-Calibrated Per-Layer SFT, `code/self_cal_sft.py`)**: Uses a single 1-batch fp32 gradient-norm probe (`G_0`) and per-layer dimensionless `rms(W_l) / rms_geo(W)` with **zero external reference checkpoints**. Across 40 out-of-sample 10M checkpoints (`T_norm` + `T_ext`), mean regret drops by **92.65%** (`p=1.08e-8`); across 100M (`WD=0.01/0.1/1.0` & `2→8 TPP`), mean regret is **`-0.000035`** (matching/beating the 5-point grid oracle). See `docs/STUDY3_SELFCAL_REPORT_2027-01-01.md`.
+  - **10M (post-hoc exploratory, 483 SFT runs)**: Optimal SFT LR scales strongly with checkpoint weight norm (`R²=0.979–0.997` across `ood_code` & `WikiText-103`, `T_norm` & `T_ext`), cutting LOSO regret by **80%–93%**. Per-layer norm-scaled SFT cuts mean regret by **108.0%** (`-0.00085` vs 6-point discrete oracle, `p=4.2e-7`).
+  - **100M pre-registered cross-scale validation (`prereg/preregistration_study2.json`, 2 TPP)**: **S2-H1 passed** (`lr*` strictly monotonic `1.68e-4 > 1.61e-4 > 1.08e-4`, log-log slope `0.417`), **S2-H3 passed** (anisotropic contraction `proj 3.30× > qkv 2.65×`, `RMSNorm γ` expands `0.862×`), while **S2-H2 failed** because linear exponent `1.0` over-scales at 2 TPP where the actual exponent is `0.417` (revealing TPP-dependent scaling: `2 TPP: 0.42 < 20 TPP: 0.69 < 80 TPP: 0.89–0.96`).
+- **Study 3 & Deep Research Tracks A/B/C (Post-Hoc Exploratory, `code/self_cal_sft.py`)**:
+  - **1-Batch $G_0$ Unification**: A single step-0 fp32 gradient-norm probe ($G_0$) unifies `T_norm` and `T_ext` without stage labels or reference checkpoints (`R² = 0.774 → 0.953`).
+  - **Track B (Component Ablation, 40 OOS 10M checkpoints)**: Pure global $G_0$ scaling (`alpha=0.0`) achieves **`-0.00049`** regret (**`-103.1%`** vs fixed `1e-4`, `p=7.69e-10`), outperforming `G_0 + per-layer` (`+0.00117`, `-92.6%`, `p=1.08e-8`).
+  - **Track A (Zero-Shot Cross-Task Transfer, 20 OOS WikiText-103 checkpoints)**: Applying `(c₀, β)` calibrated solely on `ood_code` **zero-shot** to `WikiText-103` achieves **`-0.00324`** regret (**`-122.2%`**, `p=9.03e-9`); task-calibrated achieves **`-0.00803`** (**`-155.2%`**, `p=1.06e-10`).
+  - **100M Cross-WD + Cross-Stage (`n=4`)**: Mean regret drops from `0.007050` (fixed `1e-4`) to **`-0.000034`** (**`-100.5%`**), beating the 5-point discrete oracle on `WD=0.01` and `WD=1.0`.
+  - **Track C (Mechanistic Closure, 55 10M checkpoints)**: Higher pretraining WD monotonically increases final residual effective rank (`250.11 → 263.49` at `T_ext`), whereas turning WD off during extension (`E` arm) drops effective rank by **`-2.42`** vs `A-0.1` (`p=4.76e-8`, 5/5 seeds). SwiGLU dormant fraction (`τ=0.1`) is **`0.00%`** across all 55 checkpoints. See `docs/DEEP_RESEARCH_REPORT_2027-01-02.md`.
+
+## Key Figures (Reproducible via `python code/make_figures.py`)
+
+| Universal LR Curve Collapse (10M `T_ext`) | Norm–LR Scaling Laws & $G_0$ Unification |
+| :---: | :---: |
+| ![Figure 1](figures/fig1_curve_collapse.png) | ![Figure 2](figures/fig2_scaling_laws.png) |
+
+| Zero-Tuning Regret Benchmark (6 Regimes) | Mechanistic Closure (Anisotropy & Effective Rank) |
+| :---: | :---: |
+| ![Figure 3](figures/fig3_regret_benchmark.png) | ![Figure 4](figures/fig4_mechanism_geometry.png) |
 
 ### Drop-in Usage (`code/self_cal_sft.py`)
 ```python
@@ -29,12 +44,13 @@ opt, base_lr, probe_stats = build_self_calibrated_adamw(model, sample_tx, sample
 ```
 
 ## Layout
-- `docs/` — reports (`CONCLUSIONS_FINAL_2026-12-31.md`, `FINAL_REPORT.md` v1.0.2, `H7_100M_RESULT_2026-12-30.md`, `E1C_RESCALE_RESULT_2026-12-31.md`, `STUDY2_FINAL_REPORT_2026-12-31.md`, `PREREG_100M_ADDENDUM_2026-12-29.md`, …)
+- `figures/` — publication-grade comparison figures (`fig1_curve_collapse.png` … `fig4_mechanism_geometry.png`), generated by `code/make_figures.py`
+- `docs/` — reports (`CONCLUSIONS_FINAL_2026-12-31.md`, `STUDY2_FINAL_REPORT_2026-12-31.md`, `STUDY3_SELFCAL_REPORT_2027-01-01.md`, `DEEP_RESEARCH_REPORT_2027-01-02.md`, `FINAL_REPORT.md` v1.0.2, …)
 - `prereg/` — `preregistration.json` (10M 2.6.1, unchanged), `preregistration_100m.json` (100M v1.1), `preregistration_study2.json` (Study 2 100M v1.0, sha256 `3d3ab14e…`)
-- `code/` — training/eval/analysis scripts + Study 2 sweeps & `train_lm_layerwise.py`
+- `code/` — training/eval/analysis scripts + Study 2/3 sweeps, `self_cal_sft.py`, Track A/B/C scripts, and `make_figures.py`
 - `code/amd/` — ROCm/bf16 MI300X/MI308X variants (`train_lm_rocm.py`, `train_lm_rocm_study2.py`, `run_100m_study2_mi308x.py`)
 - `configs/` — `pilot_10m.yaml`
-- `results/` — frozen Study 1 & Study 2 JSONs/CSVs (`h7_primary.json`, `h7_100m.json`, `study2_results.json`, `study2_unified_audit.json`, `study2_100m_results.json`, …)
+- `results/` — frozen Study 1, Study 2, Study 3, and Track A/B/C JSONs/CSVs (`h7_primary.json`, `h7_100m.json`, `study2_unified_audit.json`, `study2_100m_results.json`, `study3_selfcal_10m.json`, `study3_selfcal_100m.json`, `deep_research_ablation.json`, `track_c_geometry_10m.json`, …)
 - `audit/` — SFRT 1.0 Final Independent Audit report + recomputation scripts/JSONs
 - `requirements.txt` — Python dependencies for training, evaluation, and analysis scripts
 - `SHA256SUMS` — hashes of all files in this package
